@@ -1,0 +1,4 @@
+/tmp/
+/source/.aux/
+*.synctex.gz
+.DS_Store
