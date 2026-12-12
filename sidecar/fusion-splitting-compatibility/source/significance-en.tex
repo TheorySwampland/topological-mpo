@@ -1,0 +1,99 @@
+% !TeX program = xelatex
+\documentclass[11pt,a4paper]{article}
+\newif\ifchinese
+\chinesefalse
+\newcommand{\PaperLanguage}{en}
+\newcommand{\PaperTitle}{What two-site fusion tells us about lattice symmetries}
+\newcommand{\PaperSubject}{Significance and scope of a local compatibility theorem for matrix product operators}
+\newcommand{\RunningTitle}{Two-site fusion and lattice symmetries}
+\input{layout}
+\input{identity}
+\input{significance}
+\begin{document}
+
+\opening{What two-site fusion tells us\\about lattice symmetries}
+
+\noindent
+Can two symmetries multiply correctly on every finite ring yet fail to fit together at a cut?
+For the topological injective matrix product operators (MPOs) of Inamura~[1], the cut can always be made consistent after grouping the supplied sites in pairs.
+This removes an extra hypothesis from an index constraint on non-invertible lattice symmetries.
+
+\section*{From a closed ring to an open bond}
+
+A matrix product operator is built by putting a local tensor at each site and joining neighbouring auxiliary spaces, called virtual bonds.
+Closing the last bond by a trace gives the operator $D_n[A]$ on a ring of $n$ sites.
+Take two tensors $X,Y$ on a chain with a finite-dimensional complex Hilbert space at each site.
+Both are injective. For each tensor, the matrices obtained by fixing the physical input and output span the full algebra on its virtual bond.
+They already satisfy both boundary conditions (IV.10) and (IV.11) of~[1].
+These equations allow the physical pair closest to either end to separate as an identity wire after one more contraction, in either physical orientation.
+
+Assume a fixed finite nonempty list of injective channels $(Z_z)_{z\in\lab}$ obeys
+\notering
+The same tensor may occur at several labels, each counted separately.
+The channels need no topological assumption.
+There is no bound here on any preliminary grouping needed to obtain such inputs.
+
+\lead{The local conclusion.}
+Combine adjacent sites in pairs.
+Write $C$ for the blocked stack of $X$ above $Y$ and $B_z$ for the corresponding block of $Z_z$.
+A letter specifies an output and an input, and a word $w=(p_1,\ldots,p_n)$ gives $C_w=C_{p_n}\cdots C_{p_1}$.
+There are maps $f_z$ from the original stacked bond to the channel bond and $g_z$ back, working simultaneously for all nonempty words and cuts.
+They extract each channel and reconstruct every adjacent product,
+\noteopen
+The same maps obey the two broken zipper equations
+\notebroken
+They also match the prescribed positive trace-one transfer eigenmatrices at both ends, in both physical orientations, with all unsummed indices free.
+The four coefficients can be taken positive and equal in pairs, one value at each end per label.
+
+\lead{Why extraction alone falls short.}
+Earlier reductions already give access to individual channels~[2].
+A trace can miss couplings between diagonal blocks.
+Reconstruction therefore asks for more, even though the middle sum need only act correctly \emph{between} neighbours.
+For a translation followed by its inverse on $d$-state sites, a rank-one insertion suffices on a bond of dimension $d^2$.
+
+\clearpage
+\section*{Where the proof gains information}
+
+The outer layer of the stack first removes a pair of intermediate indices.
+The inner layer can then remove the corresponding external pair.
+This explains the two-site bound.
+At a cut of the blocked stack, consider
+\notequotient
+Only vectors in $S$ can arrive at the cut.
+Only their classes modulo $S\cap N$ can affect the next letter.
+Passing through $K$ therefore preserves the product on the original bond.
+
+On $K$ the two boundary equations give positive definite eigenmatrices for the transfer map and its adjoint, with a common eigenvalue.
+A weighted sum of squares then forces every invariant subspace to have an invariant complement.
+Traces of nonempty words determine the resulting simple multiplicities because no nonzero summand is killed by all letters.
+One identification with the full labelled channel sum gives the maps.
+Keeping the outer indices open gives the four boundary identities.
+
+\section*{A restriction on possible fusion rules}
+
+For a topological injective MPO $A$, let $\ell(A),r(A)$ be the two ranks obtained by grouping the physical and bond indices in the two directions of [1, Eq.~(IV.8)], each divided by the on-site dimension.
+Inamura's index and lattice quantum dimension are
+\notedim
+By [1, §§IV.F, V.C], compatibility makes the blocked channels topological and gives $\nu(B_z)=\nu(X)\nu(Y)$ for every label.
+The two normalized ranks obey the fusion law separately.
+The vectors with entries $\sqrt{\ell(B_z)}$ and $\sqrt{r(B_z)}$ are proportional.
+Cauchy–Schwarz therefore gives equality,
+\notesum
+
+Suppose these hypotheses hold for every pair of simple objects in a finite realization of a unitary fusion category as in [1, §§III.C, VII].
+A quantum cellular automaton (QCA) factor $U$ can change a channel's index but preserves $q$, since $q(ZU)=q(Z)q(U)=q(Z)$.
+Thus $q$ gives the unique positive dimension function on the fusion rules, the categorical quantum dimension.
+Each value is an eigenvalue of an integer fusion matrix, hence an algebraic integer.
+Its square is rational by the rank formula, hence integral.
+Summing these squares over simple isomorphism classes gives an integer global dimension, which is weak integrality.
+This excludes the Fibonacci rule $x^2=1+x$ in this setting, since $q(x)=(1+\sqrt{5})/2$ has irrational square.
+
+\lead{Scope.}
+This obstruction concerns the specified exact tensor realizations.
+The converse constructions of~[3] address existence for weakly integral categories.
+No classification of general lattice or continuum symmetries follows.
+Lean checks the tensor theorem, and separately the endpoint formula and channel topology.
+The index and category deductions use~[1].
+
+\notereference
+\end{document}

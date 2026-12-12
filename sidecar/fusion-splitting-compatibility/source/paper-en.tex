@@ -1,0 +1,480 @@
+% !TeX program = xelatex
+\documentclass[11pt,a4paper]{article}
+\newif\ifchinese
+\chinesefalse
+\newcommand{\PaperLanguage}{en}
+\newcommand{\PaperTitle}{Two-site fusion and splitting for topological injective matrix product operators}
+\newcommand{\PaperSubject}{A periodic fusion rule implies simultaneous open-bond identities}
+\newcommand{\RunningTitle}{Fusion and splitting of topological injective matrix product operators}
+\input{layout}
+\input{identity}
+\input{diagram}
+\begin{document}
+
+\opening{Two-site fusion and splitting for\\topological injective matrix product operators}
+
+\begin{summary}
+Suppose the product of two topological injective matrix product operators equals the sum of a fixed finite list of injective channels on every finite ring.
+Distinct labels may carry the same tensor.
+We answer the finite-tensor form of Inamura's Question~1 by pairing adjacent sites of the supplied tensors.
+One family of maps extracts each channel on words of one or more blocks and reconstructs every adjacent product on the original bond.
+The maps satisfy both broken zipper identities and four open boundary identities with explicit positive coefficients.
+The proof takes the sum of the ranges of the blocked stack's letters modulo its intersection with their common kernel.
+On this quotient two faithful stationary forms force complete reducibility, and traces of nonempty words determine the simple multiplicities.
+\end{summary}
+
+\section{What a periodic trace forgets}\label{sec:ring}
+
+Write $D_n[A]$ for the matrix product operator (MPO) obtained from $n$ copies of $A$ by tracing the virtual bond around a ring.
+Suppose that for a fixed list of labels $\lab$ we have the exact operator identity
+\periodiclaw
+Opening the ring exposes virtual matrix entries that no periodic trace tests directly.
+In particular, extracting a channel by placing maps at the two ends of a word still leaves a second problem.
+If we cut \emph{between} two neighbouring tensors, pass through every channel and add the results, will we recover the original open product?
+
+\lead{A simple obstruction.}
+Take just one letter $T=\left(\begin{smallmatrix}1&1\\0&1\end{smallmatrix}\right)$ and two copies of the scalar letter $1$.
+Then $\tr(T^n)=2$ for every $n\geq1$.
+The coordinate rows $f_i=e_i\dt$ and columns $g_i=e_i$ give $f_i T^n g_i=1$ and $\sum_i g_i f_i=\Id$.
+Yet for any block length $b>0$, a fusion row satisfying the broken equation $fT^{2b}=fT^b$ must satisfy $fT^b=f$.
+All such rows lie on one line.
+Thus $\sum_i g_i f_i$ would have rank at most one, whereas reconstruction would force it to equal the identity because $T^b$ is invertible.
+This example concerns traces alone and does not satisfy the input hypotheses below.
+
+\lead{The extra information.}
+Inamura's boundary identities \cite[Sec.~IV]{inamura} give two stationary forms on a specific quotient of the stacked bond.
+These forms exclude the one-way coupling in the example.
+A separate argument controls what happens on returning to the original bond.
+This distinction is essential to the question posed in \cite[Sec.~VII, Question~1]{inamura}.
+
+The proof has two stages.
+We first recover the entire list on the quotient and lift it back to the original bond.
+Then we work one channel at a time, keeping the external physical indices free.
+The second stage applies to any maps satisfying the single-letter extraction and the two broken identities for these tensors.
+Section~\ref{sec:shift} checks the resulting coefficients on a pair of inverse translations.
+
+\newtopic{Matrix conventions and hypotheses}\label{sec:notation}
+
+All spaces are finite-dimensional complex Hilbert spaces, with orthonormal bases.
+Let $\dim\HH=d$ and $A\colon V_A\otimes\HH\to\HH\otimes V_A$.
+For physical output $i$ and input $j$, the matrix $A^{ij}$ maps the left virtual bond to the right.
+For a word $w=(p_1,\ldots,p_n)$ in spatial order, $p_t=(i_t,j_t)$, write $A_{p_t}=A^{i_tj_t}$ and $A_{\symbf{i},\symbf{j}}=A_w$.
+Then
+\wordorder
+Literal blocking makes $A_w$ one letter of $\blk{A}{n}$ on $\HH^{\otimes n}$.
+For the stack $M$ with $X$ above $Y$, distributivity gives
+\stacklaw
+Thus $D_n[M]=D_n[X]D_n[Y]$, and stacking commutes with blocking even before the trace.
+
+\lead{Boundary contractions.}
+Let $(A\sw)^{ij}=A^{ji}$, with no conjugation.
+For a virtual matrix $T$, define
+\fourkernels
+The free index $j$ always belongs to the undaggered matrix.
+For example the right contraction carries $k$ on the left of $T$ because the bra propagates by the adjoint.
+The first row sums outputs and the second sums inputs.
+Summing the diagonal $j=k$ of either row gives the transfer map and its trace adjoint
+\transferlaw
+
+\begin{definition}[Input tensor]\label{def:inj}
+We call $A$ injective if $T\mapsto(\tr(A^{ij}T))_{ij}$ is injective.
+We use the prescribed positive definite Perron matrices $L_A,R_A$, with $\rho_A$ the spectral radius of $\TT{A}$, so that
+\perronlaw
+\end{definition}
+The nondegenerate trace pairing identifies injectivity with $\Span_{\CC}\{A_p\}=\End(V_A)$.
+In particular the bond is nonzero by trace one, and $d>0$ by injectivity.
+The normalization fixes the boundary representatives without scaling any physical operator.
+
+\begin{definition}[Detachment]\label{def:top}
+For each of the four pairs $(\mathcal{K},T)$ given by the left column of \eqref{eq:kernels} with $T=L_A$ and the right column with $T=R_A$, require
+\detachlaw
+An injective tensor with these four identities is topological in the sense of \cite[Def.~IV.1]{inamura}.
+\end{definition}
+In each case the inner contraction meets the boundary first.
+The equation removes that physical pair after one further contraction.
+We will also use it for a possibly noninjective stack at named positive matrices, without calling the stack topological.
+
+\newtopic{The two-site theorem}\label{sec:theorem}
+
+Take injective $X,Y$ as in Definition~\ref{def:inj}, both topological.
+Let $(Z_z)_{z\in\lab}$ be a finite nonempty labelled list of injective tensors on the same physical space, with bonds $V_z$ and prescribed Perron matrices $L_z,R_z$.
+Different labels may carry identical or equivalent tensors.
+We impose no topological condition on the $Z_z$.
+Assume \eqref{eq:ring} at every positive length, with no additional weights.
+Put
+\blockdata
+Here $D$ is the number of physical basis states of one block.
+Letters $p,q$ now each consist of two physical words of length two, one for output and one for input.
+Use $B_{z,w}$ for its channel word.
+
+\begin{theorem}[Simultaneous fusion and splitting]\label{thm:main}
+For every such datum there is one family of linear maps
+\maptype
+satisfying all the following identities on the original bonds.
+For every positive word and every ordered adjacent pair, respectively,
+\firstrelations
+For each $z$ there exist $a_z^\ell,a_z^r,b_z^\ell,b_z^r\in\CC^{\times}$ such that for \emph{every} pair of free physical indices $j,k$,
+\boundaryrelations
+One may take
+\coefficientlaw
+\end{theorem}
+
+The tags (IV) and (V) refer to the diagrams of \cite[pp.~18, 34–35]{inamura}.
+Equation~\eqref{eq:insert} inserts a sum between two blocks.
+The two broken zippers \eqref{eq:broken} keep a neighbouring block in place.
+The four two-sided zippers \eqref{eq:ordinaryends}–\eqref{eq:swappedends} use the same $f_z,g_z$ as extraction.
+All uncontracted virtual entries are free.
+In particular $g_z$ need not equal $f_z\dt$.
+The common further block length is $b=2$.
+If each supplied site was prepared from $r$ microscopic sites, this means $2r$ microscopic sites, with no uniform bound here on $r$.
+We claim sufficiency, without asserting minimality.
+
+\newtopic{Why two sites suffice for the stack}\label{sec:layers}
+
+The proof of Theorem~\ref{thm:main} starts with a statement about the stack alone.
+It uses neither the periodic rule nor the channel list.
+
+\begin{lemma}\label{lem:layers}
+The four detachment equations \eqref{eq:detach} hold for $C$ with the product boundaries $L,R$ of \eqref{eq:data}.
+The stack need not be injective.
+\end{lemma}
+
+\begin{proof}
+Consider first the left contraction with outputs summed.
+Expand the two intermediate indices of the stack.
+For arbitrary $T,U$ on the two virtual spaces, the expansion and its two-site consequence are
+\passlaw
+Indeed, in the second line each first-site factor $\LL{X}_{ab}(L_X)$ enters a second $X$ contraction.
+Detachment for $X$ supplies $\delta_{ab}$.
+The remaining sum over $a=b$ is exactly $\LL{Y}_{jk}(U)$.
+
+Write $K_t=\LL{M}_{j_t k_t}$ and $H_t=\LL{Y}_{j_t k_t}$.
+Applying the second line twice moves two successive contractions to $Y$.
+Detachment there gives
+\threesites
+Use \eqref{eq:three} twice on four sites, first at sites $1,2,3$ and then at $2,3,4$.
+This yields
+\foursites
+\layerdiagram
+The table records which pairs become Kronecker deltas.
+The $a_t,b_t$ are intermediate layer indices.
+The two external deltas form the identity on the first block, and $K_4K_3$ is the second block contraction.
+
+For the right boundary set $(A\ad)^{ij}=(A^{ij})\dt$.
+Then $\LL{A\ad}_{kj}=\RR{A}_{jk}$.
+Apply the same argument in site order $4,3,2,1$, with the free indices exchanged.
+For the swapped physical slots, $(M\sw)^{ij}=\sum_a (X\sw)^{aj}\otimes(Y\sw)^{ia}$.
+The first detachment now occurs in $Y$ and the second in $X$.
+The tensor factors remain in the order $V_X\otimes V_Y$.
+Reflection gives the fourth case.
+\end{proof}
+
+Summing both pairs of diagonal physical indices in the first two equations gives
+\scalartransfer
+These are identities at the displayed matrices.
+They make no assertion about the square of the transfer map on arbitrary matrices.
+
+\newtopic{A cut that preserves adjacent products}\label{sec:cut}
+
+A vector reaching a cut belongs to the sum of the incoming ranges.
+If the next letter always kills it, we can discard it.
+For any finite family $(C_p)$ on $V$, set
+\cutspace
+Choose a complement $K$ to $W$ in $S$ and a complement to $S$ in $V$.
+Let $Q$ project onto $S$ along the second complement.
+Let $F\colon V\to K$ apply $Q$ and then project along $W$, and let $G\colon K\to V$ be inclusion.
+Thus $FG=\Id_K$ and $P=GF$ is idempotent.
+Orthogonality of the chosen complements is unnecessary.
+
+\cutdiagram
+\noindent
+The two paths between $S$ and $V$ may differ.
+Their difference takes values in $W$, so the two paths agree after $C_q$.
+
+\begin{lemma}\label{lem:cut}
+For this single choice of $F,G$, put $A_p=FC_pG$.
+For all $p,q$ we have
+\insertionlaw
+For every word, $F C_w G=A_w$, and for every \emph{nonempty} word, $\tr_K(A_w)=\tr_V(C_w)$.
+\end{lemma}
+
+\begin{proof}
+The first identity follows from the range condition, and the second from $(\Id-P)S\subseteq W$.
+Together they give the third.
+Inserting $P$ between successive letters proves extraction.
+For the empty word it reduces to $FG=\Id_K$.
+Multiplying the third identity by $F$ or $G$ also gives
+\cutaction
+If $w$ has at least one letter, its leftmost factor gives $QC_w=C_w$, and its rightmost factor gives $C_w P Q=C_w Q$.
+Cyclicity, including the rectangular trace identity, yields
+\cuttrace
+This argument includes a single letter, where there is no interior position for an insertion.
+\end{proof}
+
+For the rest of the proof we apply the lemma to the \emph{blocked} stack in \eqref{eq:data}.
+The choice of cut is made once, before choosing a channel, a word or a boundary orientation.
+All changes of space take place on the virtual bond.
+There is no projection on $\HH^{\otimes 2}$.
+
+\newtopic{Two positive forms on the quotient}\label{sec:stationary}
+
+The product matrices $L,R$ are positive definite, but the stack can lose rank under transfer.
+The cut locates a space on which the two transferred forms are both faithful.
+
+\begin{lemma}\label{lem:stat}
+On $K$ we have the positive definite eigenmatrices
+\stationarylaw
+In particular $\bigcap_p\ker A_p=0$, and every common invariant subspace of the $A_p$ has a common invariant complement.
+\end{lemma}
+
+\begin{proof}
+If $x\dt Jx=0$, strict positivity of $L$ gives $(FC_p)\dt x=0$ for each $p$.
+The ranges of $FC_p$ span $FS=K$, so $x=0$.
+If $x\dt Hx=0$, then $C_pGx=0$ for each $p$.
+Hence $Gx\in K\cap N=0$, so again $x=0$.
+
+Use \eqref{eq:cutbroken} and \eqref{eq:twice} to compute
+\stationaryproof
+A vector killed by every $A_p$ has $D x\dt Hx=0$.
+This proves the common-kernel assertion since $D>0$.
+
+For the invariant complement, change virtual coordinates by $H^{1/2}$.
+Write $T_p=H^{1/2} A_p H^{-1/2}$ and $\sigma=H^{1/2}JH^{1/2}>0$.
+Then
+\gaugelaw
+Let $E$ be the orthogonal projection onto a common invariant subspace in these coordinates.
+Invariance means $T_p E=E T_p E$.
+Expanding the left side below and using this equality and its adjoint gives
+\projectionlaw
+Indeed, for $U=\sum_p T_p\dt E T_p$ we have $UE=EU=DE$, so $(\Id-E)U(\Id-E)=U-DE$.
+The trace against $\sigma$ of the right side of \eqref{eq:defect} vanishes by \eqref{eq:gauge}.
+The left side is a sum of squares with a strictly positive weight.
+Thus $ET_p(\Id-E)=0$ for every $p$.
+The orthogonal complement is invariant, and transporting it back proves the claim.
+\end{proof}
+
+This is the faithful stationary projection argument of \cite{wolf,tn}, retaining the common eigenvalue $D$.
+Its use here depends on proving \eqref{eq:stat} on $K$.
+No choice of a faithful stationary state on all of $V$ was made.
+
+\newtopic{How traces of nonempty words determine multiplicities}\label{sec:trace}
+
+For a word of $n$ blocks, \eqref{eq:stack} and \eqref{eq:ring} at length $2n$ give
+\blocktrace
+Each $B_z$ spans the full matrix algebra on its own bond.
+Indeed, the letters of $Z_z$ span every matrix and the identity, so their products of length two span every matrix as well.
+This gives an irreducible representation for each label, with zero common kernel.
+We make no simultaneous spanning assumption across labels.
+For instance, two identical copies always have equal coordinates in the two slots.
+
+\begin{lemma}[Positive-word comparison]\label{lem:trace}
+Let two finite-dimensional complex representations of a free unital algebra be completely reducible.
+In each representation suppose that the generators have zero common kernel.
+If their traces agree on all nonempty words, the representations are isomorphic.
+\end{lemma}
+
+\begin{proof}
+Let $\mathcal{A}$ be the free algebra, $\mathfrak{m}$ its ideal of polynomials with zero constant term, and $E$ the direct sum of the two modules.
+Choose a basis of $E$ and write it as a single tuple $v\in E^{\dim E}$.
+The submodule $\mathfrak{m}v$ has an invariant complement because this finite sum is semisimple.
+Decompose $v=y+z$ along these two summands, with $y\in\mathfrak{m}v$.
+Each generator $a$ sends $v$ and $y$ into $\mathfrak{m}v$, so $az$ belongs to both summands.
+Thus $az=0$ for every $a$.
+The common-kernel condition, applied coordinatewise, gives $z=0$.
+
+Consequently a single $r\in\mathfrak{m}$ fixes $v$, hence acts as the identity on both modules.
+Equality of traces on positive words extends by linearity to $r$, then to the identity, then to all of $\mathcal{A}$.
+
+For clarity, consider one representative $U_i$ of each simple isomorphism type that occurs.
+Take a tuple of bases, one basis for each $U_i$, in $\bigoplus_i U_i^{\dim U_i}$.
+It generates that entire module.
+Otherwise a nonzero module map to some $U_i$ would vanish on the tuple, by taking a simple quotient of the remaining module.
+By Schur's lemma such a map is a scalar linear combination of the coordinate projections belonging to $U_i$, contradicting linear independence of its basis.
+We can therefore choose an algebra element acting as the identity on $U_i$ and as zero on every other type that occurs.
+Its trace counts the multiplicity of $U_i$ times $\dim U_i$.
+This gives equal multiplicities, as in \cite[Thms.~2.5, 2.17]{etingof}.
+\end{proof}
+
+Word multiplication here follows matrix order, which reverses the spatial list in \eqref{eq:word}.
+Reversal permutes all nonempty words.
+Apply the lemma to $(A_p)$ and $(\bigoplus_z B_{z,p})$ using \eqref{eq:cuttrace}, \eqref{eq:blocktrace} and Lemma~\ref{lem:stat}.
+We obtain a single isomorphism
+\simultaneouslaw
+In particular $\sum_{z\in\lab}\dim V_z=\dim S-\dim(S\cap N)$.
+The dimension recovered from the positive traces is that of the quotient.
+
+\newtopic{Returning to the original bond}\label{sec:return}
+
+Let $\pi_z$ and $\incl_z$ be the projection and inclusion for the $z$th slot of \eqref{eq:iso}.
+Even if two slots carry the same matrices, they have separate coordinate maps.
+Set
+\pullbacklaw
+The last equality follows from $\sum_z\incl_z\pi_z=\Id$ on the direct sum.
+It gives \eqref{eq:insert} by \eqref{eq:keep}.
+For every positive word, $f_z C_w g_z=\pi_z\Theta A_w\Theta^{-1}\incl_z=B_{z,w}$.
+For our choice we also have $f_z g_z=\Id_{V_z}$.
+This extra property of the maps supplies no trace equality at length zero on $V$.
+Finally \eqref{eq:cutbroken} gives
+\brokenproof
+This proves \eqref{eq:extract}–\eqref{eq:broken} for a common family.
+
+\subsection*{Transport with open physical indices}
+
+Fix $z$ and abbreviate $B=B_z$, $f=f_z$, $g=g_z$.
+From now on the only map identities we need are single-letter extraction and the two broken identities.
+Set
+\boundarydata
+Both matrices are positive semidefinite and nonzero.
+For example, $G_\ell=0$ would imply $f C_p=0$ for every $p$ since $L>0$.
+But $f C_p g=B_p$ and the $B_p$ span a nonzero matrix algebra.
+The argument for $G_r$ uses $C_p g$ and $R>0$.
+
+With all four indices $j,k,u,v$ free, the fusion identity in \eqref{eq:broken} and detachment give
+\transportlaw
+Sum only over the inner diagonal $j=k$.
+This supplies the factor $D$, leaving $u,v$ free.
+Swapping the physical slots leaves $G_\ell,G_r$ unchanged.
+For the right side apply the same argument to $C\ad,B\ad$ with $g\dt$ in place of $f$, reversing $u,v$.
+The needed broken identity is the adjoint of the splitting identity with the letters reversed.
+Thus
+\transportfour
+A further sum over $u=v$ gives $\TT{B}(G_\ell)=D G_\ell$ and $\TS{B}(G_r)=D G_r$.
+We retain \eqref{eq:transportfour} for the last step.
+
+\newtopic{Perron rays and the four endpoints}\label{sec:metric}
+
+The transfer map of $B=\blk{Z_z}{2}$ is $\TT{Z_z}^{2}$.
+The prescribed $L_z,R_z$ are still trace-one eigenmatrices, now with common eigenvalue $\mu=\rho_{Z_z}^{2}$.
+This is the spectral radius by spectral mapping.
+Pair $\TT{B}(G_\ell)=D G_\ell$ with $R_z$ to obtain
+\begin{equation*}
+  D\tr(R_zG_\ell)=\tr\bigl(R_z\TT{B}(G_\ell)\bigr)
+                 =\mu\tr(R_zG_\ell)\mstop
+\end{equation*}
+The pairing is strictly positive, so $\mu=D$.
+In particular this eigenvalue is forced by the data.
+
+\begin{lemma}\label{lem:ray}
+The two matrices in \eqref{eq:G} are positive multiples of $L_z,R_z$, respectively.
+\end{lemma}
+
+\begin{proof}
+Let $U=G_\ell L_z^{-1}$.
+Then $U L_z=L_z U\dt=G_\ell$.
+Expanding $[U,B_p]=UB_p-B_pU$ and using the eigenmatrix equations for $L_z,G_\ell$ yields
+\ratiolaw
+The two cross terms each contribute $-D\,U L_z U\dt$ and the term containing $\TT{B}(L_z)$ contributes $D\,U L_z U\dt$.
+The trace of the right side against $R_z$ vanishes.
+For any matrix $W$,
+$\tr(R_z W L_z W\dt)=\|R_z^{1/2} W L_z^{1/2}\|_{\mathrm{HS}}^2$.
+This sum of squared absolute entries can vanish only for $W=0$, so $U$ commutes with every $B_p$.
+Their span is the entire matrix algebra.
+Hence $U$ is scalar, and the trace normalization gives $G_\ell=(\tr G_\ell)L_z$.
+The scalar is positive.
+Apply the argument to $(B_p\dt)_p$ with the two boundaries interchanged to get $G_r=(\tr G_r)R_z$.
+\end{proof}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{thm:main}]
+Substitute these two multiples into \eqref{eq:transportfour} and divide by $D$.
+This proves \eqref{eq:ordinaryends} and \eqref{eq:swappedends} with \eqref{eq:constant} for the very maps in \eqref{eq:pullback}.
+In fact the calculation works for any compatible family at two sites.
+The coefficients can depend on the label and the maps.
+\end{proof}
+
+\begin{corollary}[Inamura's channel implication at two sites]\label{cor:channel}
+Each $B_z$ is topological with its supplied Perron matrices.
+\end{corollary}
+\begin{proof}
+In \eqref{eq:transport} substitute the first identity of \eqref{eq:ordinaryends} on both sides.
+This gives
+\channellaw
+Cancel the nonzero coefficient.
+The other three contractions follow by the same swap and reflection as in Section~\ref{sec:return}, each with its own cancellable coefficient.
+Injectivity was proved in Section~\ref{sec:trace}.
+This is the mechanism of \cite[Sec.~V.C.1]{inamura}.
+\end{proof}
+
+
+\newtopic{A translation and its inverse}\label{sec:shift}
+
+We check the original bond and all four coefficients in the same example.
+Let $d>1$, let $Y$ represent a right shift and let $X$ represent its inverse, in the order $T\dt T$ of \cite[Sec.~VI.A]{inamura}.
+In the dual basis for the reversed bond the letters are
+\shiftletters
+Both inputs consist of matrix units.
+Both transfer maps send $U$ to $(\tr U)\Id$, and their trace-one Perron matrices are $\Id/d$.
+For $X$ the two left kernels in \eqref{eq:kernels} act by $U\mapsto U_{jk}\Id$ and $U\mapsto(\tr U)\matunit{j}{k}$.
+The right kernels act by $U\mapsto(\tr U)\matunit{k}{j}$ and $U\mapsto U_{kj}\Id$.
+Applying these formulas twice at $\Id/d$ proves detachment.
+For $Y=X\sw$ the rows exchange.
+
+\lead{The missing dimensions.}
+We have $M^{kl}M^{ij}=\delta_{ij}M^{kl}$.
+Every positive word therefore has trace equal to the product of its physical deltas.
+Take one scalar channel $Z^{ij}=\delta_{ij}$.
+On the blocked stack $S=V$ and $N=\ket{\Omega}^{\perp}$, so the quotient is one-dimensional.
+Choose the orthogonal complement of $N$ and use the maps of \cite[Eq.~(VI.15)]{inamura}, namely $f=\bra{\Omega}/\sqrt{d}$ and $g=\ket{\Omega}/\sqrt{d}$.
+Then
+\shiftaction
+In particular $M^{ij}P=M^{ij}$, and the same holds on blocks.
+No maps through this scalar channel could give $gf=\Id_V$ for $d>1$.
+Also $M^{ij}g\ne g Z^{ij}$ for $i\ne j$, whereas the extra neighbouring letter kills this difference.
+
+\lead{A normalization check.}
+Keep the scalar channel boundaries equal to $1$ and put $L=R=\lambda\Id_V$.
+The first two identities in \eqref{eq:shiftaction} give, on one site,
+\shiftends
+On two sites the first physical pair contributes a Kronecker delta, so the coefficients are unchanged.
+The trace-one input convention gives $\lambda=d^{-2}$.
+The input matrices $\Id/\sqrt{d}$ in \cite[Eq.~(VI.14)]{inamura} give $\lambda=d^{-1}$.
+Thus
+\shiftvalues
+In the second row the last two entries appear in the opposite order in \cite[Eq.~(VI.16)]{inamura}, also Eq.~(174) of the journal version.
+There is a direct check independent of this example.
+Closing the free physical pair in \eqref{eq:ordinaryends} and \eqref{eq:swappedends} gives the same transfer contraction at each end, and the corresponding channel contraction is nonzero.
+Hence $a^\ell=b^\ell$ and $a^r=b^r$ for fixed maps and boundaries.
+We use the defining diagrams, Eqs.~(137)–(138) in the journal version, throughout.
+
+\newtopic{Relation to earlier results and scope}\label{sec:scope}
+
+\subsection*{Extraction and reconstruction}
+
+Canonical forms and asymmetric reductions give access to individual channels \cite{perez,bultinck,molnar}.
+For a single normal target, the length in a broken relation can depend on the nilpotency length of the remainder \cite[Prop.~5]{ohyama}.
+A weaker zipping relation also occurs in \cite[App.~A]{lu}.
+Closure for arbitrary boundary conditions, studied in \cite{garre}, supplies information beyond a periodic rule.
+
+The multi-block compression theorem in TNLean \cite{tn} already handles a labelled list.
+Applied to the unblocked stack, it gives a choice of maps extracting every channel at every positive length, possibly with a nilpotent remainder in the full representation.
+It does not say that any such choice reconstructs adjacent products and obeys all four endpoint identities.
+Its stationary similarity theorem assumes a canonical source with a faithful fixed point.
+Section~\ref{sec:shift} shows why these hypotheses cannot simply be imposed on the whole stack.
+
+Here two-site detachment gives positive definite forms on the particular quotient that preserves products between adjacent letters.
+The isomorphism on this quotient supplies a simultaneous choice back on the original bond.
+The open-index transport then fixes both coefficients.
+We require neither an ordinary zipper without a neighbouring letter nor a preassigned category action or pentagon equation.
+
+\subsection*{What follows for the index}
+
+The blocked inputs remain injective by the spanning argument of Section~\ref{sec:trace}.
+Detachment iterated on each input gives its blocked version, and transfer squaring preserves its Perron matrices.
+In Inamura's index convention, the fusion result and blocking invariance of \cite[Secs.~V.C and IV.F]{inamura} therefore give
+\indexlaw
+In particular all these channels have the same index.
+Suppose a finite family of such MPOs realizes the fusion rules of a unitary fusion category up to quantum cellular automata (QCAs) as in \cite[Sec.~VII, Cor.~1]{inamura}, with the stated tensor hypotheses for every pair and its actual channels.
+The category is then weakly integral.
+This uses the cited result with its realization hypotheses.
+The duality operators of \cite{jones}, the QCA-refined constructions of \cite{wen} and the local channels of \cite{seif} have different starting assumptions.
+
+\subsection*{Formal verification}
+
+The Lean declaration \code{fusion\_splitting\_compatibility} has the original existential statement.
+Its proof takes $2$ as the witness and applies \code{MPO.compatible\_two}.
+The proof adapts word and stationary-state arguments from TNLean \cite{auto,tn}, matrix and transfer lemmas from QICLean \cite{qic}, and the semisimple trace argument from TauCeti \cite{tau}.
+Six local kernel checks accepted the main result without sandbox isolation.
+The trace-one formula and the channel implication were checked separately in Lean.
+The translation of diagrams, the worked examples and the index consequences lie outside the kernel replay.
+
+\input{reference}
+\end{document}

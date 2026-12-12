@@ -1,0 +1,55 @@
+% Equations and short, independently linked references used in both notes.
+\newcommand{\notering}{%
+  \begin{equation*}
+    D_n[X]D_n[Y]=\sum_{z\in\lab}D_n[Z_z]\qquad(n=1,2,\ldots)\mstop
+  \end{equation*}
+}
+\newcommand{\noteopen}{%
+  \begin{equation*}
+    f_z C_w g_z=B_{z,w}\quad(|w|\geq 1),\qquad
+    C_q C_p=C_q\Bigl(\sum_{z\in\lab}g_z f_z\Bigr)C_p
+    \quad(\forall p,q)\mstop
+  \end{equation*}
+}
+\newcommand{\notebroken}{%
+  \begin{equation*}
+    f_z C_q C_p=B_{z,q} f_z C_p,\qquad
+    C_q C_p g_z=C_q g_z B_{z,p}
+    \quad(\forall z,p,q)\mstop
+  \end{equation*}
+}
+\newcommand{\notequotient}{%
+  \begin{equation*}
+    S=\sum_p\im C_p,\quad N=\bigcap_p\ker C_p,\qquad
+    K=S/(S\cap N)\mstop
+  \end{equation*}
+}
+\newcommand{\notedim}{%
+  \begin{equation*}
+    \nu(A)=\sqrt{\ell(A)/r(A)},\qquad
+    q(A)=\sqrt{\ell(A)r(A)}\mstop
+  \end{equation*}
+}
+\newcommand{\notesum}{%
+  \begin{equation*}
+    \sum_z q(B_z)
+      =\sqrt{\Bigl(\sum_z \ell(B_z)\Bigr)\Bigl(\sum_z r(B_z)\Bigr)}
+      =q(X)q(Y)\mstop
+  \end{equation*}
+}
+\newcommand{\notereference}{%
+  \par\medskip
+  \begingroup
+  \footnotesize
+  \linespread{1.05}\selectfont
+  \noindent\textcolor{Mist}{\rule{\linewidth}{0.5pt}}\par
+  \noindent\textbf{\color{Sea}\ifchinese 阅读线索\else Further reading\fi}\par
+  \noindent
+  [1] K.~Inamura, \href{https://arxiv.org/pdf/2602.12053v3}{\emph{Remarks on non-invertible symmetries on a tensor product Hilbert space in $1+1$ dimensions}}, SciPost Phys. \textbf{21}, 088 (2026). \arxiv{2602.12053v3}, §§III.C, IV–V, VII.\par
+  \noindent
+  [2] N.~Bultinck et al., \href{https://arxiv.org/abs/1511.08090v2}{\emph{Anyons and matrix product operator algebras}}, Ann. Phys. \textbf{378}, 183–233 (2017), §3.2.
+  \href{https://github.com/LionSR/TNLean/blob/4be0153a42371d519310898e7af23385dd84d729/TNLean/MPS/FundamentalTheorem/OperatorProduct/MPOProduct.lean}{TNLean, MPO product compression, \texttt{4be0153a}}.\par
+  \noindent
+  [3] R.~Wen, K.~Inamura and S.~Schäfer-Nameki, \emph{Non-invertible symmetries on tensor-product Hilbert spaces and quantum cellular automata}, \arxiv{2605.15194v1} (2026).
+  \par\endgroup
+}

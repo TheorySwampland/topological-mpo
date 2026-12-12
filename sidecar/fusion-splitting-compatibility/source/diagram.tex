@@ -1,0 +1,46 @@
+% Original diagrams. A solid line is the full bond. The lower path uses the quotient.
+\newcommand{\cutdiagram}{%
+  \begin{center}
+    \begin{tikzpicture}[x=1cm,y=1cm,>=Stealth,
+      labelling/.style={font=\small,inner sep=2.2pt,fill=white},
+      full/.style={draw=Ink,thick,->},
+      cut/.style={draw=Sea,very thick,->}]
+      \node (v0) at (0,0) {$V$};
+      \node (s0) at (3.2,0) {$S$};
+      \node (v1) at (6.8,0) {$V$};
+      \node (v2) at (10,0) {$V$};
+      \node[text=Sea] (k) at (5,-1.15) {$K$};
+      \draw[full] (v0) -- node[labelling,above] {$C_p$} (s0);
+      \draw[full] (s0) -- node[labelling,above] {\ifchinese 包含映射\else inclusion\fi} (v1);
+      \draw[full] (v1) -- node[labelling,above] {$C_q$} (v2);
+      \draw[cut] (s0) -- node[labelling,below left,text=Sea] {$F|_S$} (k);
+      \draw[cut] (k) -- node[labelling,below right,text=Sea] {$G$} (v1);
+    \end{tikzpicture}
+  \end{center}%
+}
+\newcommand{\layerdiagram}{%
+  \begin{center}
+    \begin{tikzpicture}[x=2.45cm,y=0.7cm,>=Stealth]
+      \fill[PaperBlue,rounded corners=2pt] (0.54,0.43) rectangle (2.46,-2.45);
+      \draw[Mist] (2.5,0.45) -- (2.5,-2.48);
+      \node[anchor=east,font=\small\bfseries,text=Mute] at (0.42,0) {\ifchinese 站点\else Site\fi};
+      \foreach \x in {1,2,3,4} {
+        \node[font=\small\bfseries,text=Mute] at (\x,0) {\x};
+      }
+      \draw[Mist] (0.54,-0.44) -- (4.46,-0.44);
+      \node[anchor=east,font=\small] at (0.42,-1) {$X$};
+      \node[anchor=east,font=\small] at (0.42,-2) {$Y$};
+      \foreach \x in {1,2,3} {
+        \node at (\x,-1) {$\delta_{a_{\x} b_{\x}}$};
+      }
+      \foreach \x in {1,2} {
+        \node[text=Sea] at (\x,-2) {$\delta_{j_{\x} k_{\x}}$};
+      }
+      \node[font=\small,text=Mute] at (4,-1) {\ifchinese 保留\else retained\fi};
+      \node[font=\small,text=Mute] at (3,-2) {\ifchinese 保留\else retained\fi};
+      \node[font=\small,text=Mute] at (4,-2) {\ifchinese 保留\else retained\fi};
+      \node[text=Sea,font=\small] at (1.5,-3.05) {\ifchinese 脱开的第一块\else first block detached\fi};
+      \node[text=Ink,font=\small] at (3.5,-3.05) {\ifchinese 余下的第二块\else second block remains\fi};
+    \end{tikzpicture}
+  \end{center}%
+}

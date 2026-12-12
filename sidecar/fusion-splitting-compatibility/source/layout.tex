@@ -1,0 +1,155 @@
+% The four entry files select the language and the document type.
+\usepackage[a4paper,left=27mm,right=27mm,top=26mm,bottom=25mm,headheight=15pt,headsep=11pt,footskip=24pt]{geometry}
+\usepackage{amsmath}
+\usepackage{fontspec}
+\ifchinese
+  \usepackage[scheme=plain,fontset=fandol,heading=false]{ctex}
+\fi
+\usepackage{unicode-math}
+\setmainfont{STIXTwoText}[
+  Extension=.otf,
+  UprightFont=*-Regular,
+  ItalicFont=*-Italic,
+  BoldFont=*-SemiBold,
+  BoldItalicFont=*-SemiBoldItalic,
+  Ligatures=TeX
+]
+\setsansfont{LibertinusSans}[
+  Extension=.otf,
+  UprightFont=*-Regular,
+  ItalicFont=*-Italic,
+  BoldFont=*-Bold,
+  Scale=MatchLowercase
+]
+\setmonofont{LibertinusMono-Regular.otf}[Scale=MatchLowercase]
+\setmathfont{STIXTwoMath-Regular.otf}
+\usepackage{xcolor}
+\definecolor{Ink}{HTML}{172D3A}
+\definecolor{Sea}{HTML}{075E67}
+\definecolor{Mute}{HTML}{435B68}
+\definecolor{Mist}{HTML}{C4D6D8}
+\definecolor{PaperBlue}{HTML}{EEF5F5}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{microtype}
+\usepackage{needspace}
+\usepackage{enumitem}
+\usepackage{etoolbox}
+
+% A public TeX Live installation can use the same shared numbering with amsthm.
+\IfFileExists{yurie-thm.sty}{%
+  \usepackage{yurie-thm}
+  \ifchinese
+    \patchcmd{\theorem}{{Theorem}}{{定理}}{}{}
+    \patchcmd{\definition}{{Definition}}{{定义}}{}{}
+    \patchcmd{\lemma}{{Lemma}}{{引理}}{}{}
+    \patchcmd{\remark}{{Remark}}{{注}}{}{}
+  \fi
+  \theoremstyle{TheoremStyle}
+  \newtheorem{corollary}[definition]{\ifchinese 推论\else Corollary\fi}
+}{%
+  \usepackage{amsthm}
+  \newtheorem{theorem}{\ifchinese 定理\else Theorem\fi}[section]
+  \newtheorem{lemma}[theorem]{\ifchinese 引理\else Lemma\fi}
+  \newtheorem{corollary}[theorem]{\ifchinese 推论\else Corollary\fi}
+  \theoremstyle{definition}
+  \newtheorem{definition}[theorem]{\ifchinese 定义\else Definition\fi}
+  \theoremstyle{remark}
+  \newtheorem{remark}[theorem]{\ifchinese 注\else Remark\fi}
+}
+\usepackage{hyperref}
+\usepackage{bookmark}
+\hypersetup{
+  unicode=true,
+  colorlinks=true,
+  linkcolor=Sea,
+  citecolor=Sea,
+  urlcolor=Sea,
+  pdfauthor={},
+  pdfcreator={LaTeX},
+  pdfproducer={XeTeX},
+  pdftitle={\PaperTitle},
+  pdfsubject={\PaperSubject},
+  pdflang={\PaperLanguage},
+  pdfdisplaydoctitle=true,
+  bookmarksnumbered=true
+}
+\urlstyle{same}
+\ifchinese
+  \renewcommand{\refname}{参考文献}
+  \renewcommand{\proofname}{证明}
+  \setlength{\parindent}{2em}
+  \linespread{1.21}
+\else
+  \setlength{\parindent}{1.3em}
+  \linespread{1.075}
+\fi
+\setlength{\parskip}{2pt plus 0.4pt minus 0.4pt}
+\setlength{\emergencystretch}{1.1em}
+\setlength{\abovedisplayskip}{7pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{7pt plus 2pt minus 2pt}
+\setlength{\abovedisplayshortskip}{4pt plus 1pt}
+\setlength{\belowdisplayshortskip}{5pt plus 1pt}
+\setlength{\jot}{4pt}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\raggedbottom
+\titleformat{\section}{\normalfont\Large\bfseries\color{Ink}}{\color{Sea}\thesection}{0.72em}{}
+\titlespacing*{\section}{0pt}{14pt plus 2pt minus 2pt}{6pt}
+\titleformat{\subsection}{\normalfont\large\bfseries\color{Sea}}{\thesubsection}{0.6em}{}
+\titlespacing*{\subsection}{0pt}{10pt plus 2pt minus 2pt}{3pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{Mute}\RunningTitle}
+\fancyhead[R]{\small\color{Sea}\sffamily\bfseries\thepage}
+\renewcommand{\headrulewidth}{0.45pt}
+\renewcommand{\headrule}{{\color{Mist}\hrule height \headrulewidth width \headwidth}}
+\fancypagestyle{opening}{
+  \fancyhf{}
+  \fancyfoot[C]{\small\color{Mute}\thepage}
+  \renewcommand{\headrulewidth}{0pt}
+}
+\newcommand{\opening}[1]{%
+  \thispagestyle{opening}
+  \begingroup
+  \centering
+  {\color{Ink}\bfseries\ifchinese\fontsize{22}{26}\else\fontsize{20}{24}\fi\selectfont #1\par}
+  \vspace{6pt}
+  {\color{Sea}\rule{43mm}{0.75pt}\par}
+  \vspace{7pt}
+  \endgroup
+}
+\newcommand{\lead}[1]{\par\noindent{\bfseries\color{Sea}#1}\enspace\ignorespaces}
+\newenvironment{summary}{%
+  \begin{list}{}{\setlength{\leftmargin}{1.3em}\setlength{\rightmargin}{1.3em}\setlength{\topsep}{2pt}}
+  \item\relax\small\noindent{\color{Sea}\bfseries\ifchinese 摘要\else Abstract\fi}\enspace\ignorespaces
+}{\end{list}}
+\newcommand{\newtopic}[1]{\clearpage\section{#1}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{\mbox{arXiv:#1}}}
+\newcommand{\doi}[2]{\href{https://doi.org/#1}{#2}}
+\newcommand{\code}[1]{{\small\texttt{#1}}}
+\newcommand{\CC}{\mathbb{C}}
+\newcommand{\HH}{\mathcal{H}}
+\newcommand{\lab}{\mathcal{S}}
+\newcommand{\LL}[1]{\mathcal{L}^{#1}}
+\newcommand{\RR}[1]{\mathcal{R}^{#1}}
+\newcommand{\TT}[1]{\mathcal{T}_{#1}}
+\newcommand{\TS}[1]{\mathcal{T}_{#1}^{*}}
+\newcommand{\dt}{^{\dagger}}
+\newcommand{\sw}{^{\tau}}
+\newcommand{\ad}{^{\sharp}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\Id}{\mathrm{I}}
+\newcommand{\blk}[2]{#1^{[#2]}}
+\newcommand{\incl}{\iota}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}
+\newcommand{\matunit}[2]{\ket{#1}\!\bra{#2}}

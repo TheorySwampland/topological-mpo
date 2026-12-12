@@ -1,0 +1,461 @@
+% !TeX program = xelatex
+\documentclass[11pt,a4paper]{article}
+\newif\ifchinese
+\chinesetrue
+\newcommand{\PaperLanguage}{zh-CN}
+\newcommand{\PaperTitle}{拓扑单射矩阵乘积算符的两站点融合与分裂}
+\newcommand{\PaperSubject}{从周期融合律推出同一组开键张量恒等式}
+\newcommand{\RunningTitle}{拓扑单射矩阵乘积算符的两站点融合与分裂}
+\input{layout}
+\input{identity}
+\input{diagram}
+\begin{document}
+
+\opening{拓扑单射矩阵乘积算符的\\两站点融合与分裂}
+
+\begin{summary}
+设两个拓扑单射矩阵乘积算符在每个有限环上的乘积都等于同一有限列单射通道之和。
+不同标签可以对应相同的张量。
+本文回答 Inamura 问题 1 的有限张量版本。将给定张量的相邻两站合并后，同一组映射既能从任意一块或多块组成的词中逐一提取通道，又能在原虚拟键上重构任意相邻两块的乘积。
+这些映射满足两条断裂拉链等式和四条保留自由指标的端点等式，后者的系数有显式正值公式。
+证明先取分块后堆叠字母的像空间之和，再对它与公共核的交取商。
+商空间上的两个正定平稳形式保证完全可约，非空词的迹由此确定各简单同构类的重数。
+\end{summary}
+
+\section{周期迹遗漏了什么}\label{sec:ring}
+
+把张量 $A$ 的 $n$ 个副本首尾相接，在虚拟键上取迹，得到环上的矩阵乘积算符（MPO），记作 $D_n[A]$。
+设有一份固定的通道标签表 $\lab$，并且每个正长度上都有精确的算符恒等式
+\periodiclaw
+打开一个环，就会露出取迹时没有逐项检验的虚拟矩阵元。
+即使在一段张量的两端接上适当的映射，能分别提取出每个通道，仍有一个问题。
+在两个相邻张量之间切开，把所有通道逐一接入再相加，能否原样恢复这个开键乘积？
+
+\lead{仅凭迹会遇到的障碍}
+只取一个字母 $T=\left(\begin{smallmatrix}1&1\\0&1\end{smallmatrix}\right)$ 和标量字母 $1$ 的两个副本。
+对每个 $n\geq1$ 都有 $\tr(T^n)=2$。
+取坐标行 $f_i=e_i\dt$ 和坐标列 $g_i=e_i$，则 $f_i T^n g_i=1$ 且 $\sum_i g_i f_i=\Id$。
+然而任给块长 $b>0$，若融合行向量满足断裂式 $fT^{2b}=fT^b$，则 $fT^b=f$，故这样的行向量全落在同一条直线上。
+于是 $\sum_i g_i f_i$ 的秩至多为一，而 $T^b$ 可逆又迫使满足重构条件的这个和等于单位阵。
+此例只说明迹信息的局限，并不满足下文的输入前提。
+
+\lead{边界条件提供的信息}
+Inamura 的边界恒等式 \cite[第 IV 节]{inamura} 在堆叠键的一个特定商空间上给出两个正定平稳形式。
+它们排除了上例中的单向耦合。
+从商空间回到原键时，还须证明开键乘积保持不变。
+这正是文献 \cite[第 VII 节，问题 1]{inamura} 所问相容性中的关键一步。
+
+证明分两段。
+先在商空间上恢复整份通道表，再把映射放回原键。
+随后逐个处理通道，始终保留外侧物理指标。
+这后一段适用于给定张量上任何满足单字母提取和两条断裂式的映射。
+第~\ref{sec:shift} 节用一对反向平移核算所得系数。
+
+\newtopic{矩阵约定与输入条件}\label{sec:notation}
+
+所有空间均为配备正交归一基的有限维复 Hilbert 空间。
+设 $\dim\HH=d$ 且 $A\colon V_A\otimes\HH\to\HH\otimes V_A$。
+固定物理输出 $i$ 和输入 $j$ 后，矩阵 $A^{ij}$ 从左虚拟键作用到右虚拟键。
+按空间次序写词 $w=(p_1,\ldots,p_n)$，其中 $p_t=(i_t,j_t)$。
+记 $A_{p_t}=A^{i_tj_t}$，$A_{\symbf{i},\symbf{j}}=A_w$，则
+\wordorder
+将相邻 $n$ 站直接合并，便以 $A_w$ 为 $\blk{A}{n}$ 在 $\HH^{\otimes n}$ 上的一个字母。
+把 $X$ 叠在 $Y$ 上方，得到张量 $M$。由分配律，
+\stacklaw
+因此 $D_n[M]=D_n[X]D_n[Y]$。即使不取迹，先堆叠再分块也与先分块再堆叠相同。
+
+\lead{边界收缩}
+记 $(A\sw)^{ij}=A^{ji}$，只交换物理槽，不作共轭。
+对虚拟矩阵 $T$ 定义
+\fourkernels
+自由指标 $j$ 总是标在未取伴随的矩阵上。
+右端收缩中，$T$ 左侧的矩阵取伴随，带指标 $k$。
+第一行对输出求和，第二行对输入求和。
+任取一行，再对角求和 $j=k$，左右两列分别得到转移映射及其关于迹配对的伴随
+\transferlaw
+
+\begin{definition}[输入张量]\label{def:inj}
+若 $T\mapsto(\tr(A^{ij}T))_{ij}$ 是单射，就称 $A$ 为单射张量。
+令 $\rho_A$ 为 $\TT{A}$ 的谱半径，取题设的左右正定 Perron 矩阵 $L_A,R_A$，满足
+\perronlaw
+\end{definition}
+由迹配对非退化，单射性等价于 $\Span_{\CC}\{A_p\}=\End(V_A)$。
+迹为一保证虚拟键非零，再由单射性知 $d>0$。
+上述归一化只固定边界矩阵的代表，不改变物理算符。
+
+\begin{definition}[脱开条件]\label{def:top}
+在式~\eqref{eq:kernels} 中，左列的两组核各配 $T=L_A$，右列各配 $T=R_A$。
+对这样得到的四对 $(\mathcal{K},T)$，均要求
+\detachlaw
+满足四式的单射张量称为拓扑单射张量 \cite[定义 IV.1]{inamura}。
+\end{definition}
+内层收缩先遇到边界，再作一次收缩后，这对物理指标便能脱开。
+下文也会对未必单射的堆叠张量，在指定正定矩阵处使用这些等式。
+
+\newtopic{两站点相容性定理}\label{sec:theorem}
+
+取满足定义~\ref{def:inj} 的两个单射张量 $X,Y$，二者都满足拓扑条件。
+在同一物理空间上，另给有限非空的带标签单射张量列 $(Z_z)_{z\in\lab}$，其虚拟键为 $V_z$，指定的 Perron 矩阵为 $L_z,R_z$。
+不同标签可以对应相同或等价的张量。
+对 $Z_z$ 不预设拓扑性。
+假设每个正长度上都成立式~\eqref{eq:ring}，其中每个标签的系数均为一。
+记
+\blockdata
+这里 $D$ 是一块的物理维数。
+以下每个字母 $p,q$ 均由两个长为二的物理词构成，分别指定输出和输入。
+记通道 $B_z$ 上的矩阵词为 $B_{z,w}$。
+
+\begin{theorem}[同时融合与分裂]\label{thm:main}
+对每组满足上述前提的数据，都存在同一族线性映射
+\maptype
+使下列恒等式同时在原虚拟键上成立。
+对任意正长度词以及任意有序相邻字母对，分别有
+\firstrelations
+对每个 $z$，存在 $a_z^\ell,a_z^r,b_z^\ell,b_z^r\in\CC^{\times}$，使得对任意一对自由物理指标 $j,k$ 都有
+\boundaryrelations
+系数可以取为
+\coefficientlaw
+\end{theorem}
+
+编号 (IV)、(V) 沿用文献 \cite[第 18、34–35 页]{inamura} 的图式。
+式~\eqref{eq:insert} 把通道和插在相邻两块之间。
+两条断裂拉链等式~\eqref{eq:broken} 各自保留相邻的一块。
+四条双侧拉链等式~\eqref{eq:ordinaryends}–\eqref{eq:swappedends} 与提取式共用 $f_z,g_z$。
+所有未收缩的虚拟指标均自由，且无需 $g_z=f_z\dt$。
+
+统一的进一步分块长度为 $b=2$。
+若给定输入的一个站点由 $r$ 个微观站点制成，结论对应 $2r$ 个微观站点。
+这里没有给出 $r$ 的统一界，也没有断言二是最小块长。
+
+\newtopic{为什么两站足以让堆叠的边界脱开}\label{sec:layers}
+
+定理~\ref{thm:main} 的证明从堆叠本身开始。
+这一步还用不到周期融合律和通道表。
+
+\begin{lemma}\label{lem:layers}
+张量 $C$ 在式~\eqref{eq:data} 的乘积边界 $L,R$ 处满足全部四条脱开等式~\eqref{eq:detach}。
+无需假设堆叠单射。
+\end{lemma}
+
+\begin{proof}
+先看左端对输出求和的收缩。
+展开堆叠的两个层间指标。
+对两条虚拟键上的任意矩阵 $T,U$，展开式及其在相邻两站上的推论为
+\passlaw
+第二行中，第一站的每一项 $\LL{X}_{ab}(L_X)$ 还要经过第二站的 $X$ 收缩。
+由 $X$ 的脱开条件得到 $\delta_{ab}$。
+余下对 $a=b$ 的求和恰为 $\LL{Y}_{jk}(U)$。
+
+记 $K_t=\LL{M}_{j_t k_t}$，$H_t=\LL{Y}_{j_t k_t}$。
+接连使用两次第二行，将相邻两次收缩传到 $Y$ 层，再用 $Y$ 的脱开条件，得到
+\threesites
+在四个站点中，先对 $1,2,3$ 使用式~\eqref{eq:three}，再对 $2,3,4$ 使用一次，便有
+\foursites
+\layerdiagram
+图中列出各层化为 Kronecker 符号的指标对，$a_t,b_t$ 是层间指标。
+外侧两个 Kronecker 符号合成第一块上的恒等算符，$K_4K_3$ 正是第二块的收缩。
+
+右端令 $(A\ad)^{ij}=(A^{ij})\dt$，则 $\LL{A\ad}_{kj}=\RR{A}_{jk}$。
+将自由指标互换，按 $4,3,2,1$ 的站点次序重复上述计算即可。
+再交换物理槽，由 $(M\sw)^{ij}=\sum_a (X\sw)^{aj}\otimes(Y\sw)^{ia}$ 可见，此时先在 $Y$ 层脱开，再在 $X$ 层脱开。
+虚拟因子仍按 $V_X\otimes V_Y$ 排列。
+反射后得到第四式。
+\end{proof}
+
+在前两条脱开式中，把内外两对物理指标分别作对角求和，得到
+\scalartransfer
+这里只证明了两个等式在指定边界上成立，不能据此把转移映射的平方在任意矩阵上换成转移映射的 $D$ 倍。
+
+\newtopic{在原虚拟键上保持相邻乘积的约化}\label{sec:cut}
+
+到达切口的向量属于各个字母像空间之和。
+若下一站无论取哪个字母都会消去这个向量，就可以把它舍去。
+对 $V$ 上的任意有限矩阵族 $(C_p)$，记
+\cutspace
+在 $S$ 中取 $W$ 的补空间 $K$，在 $V$ 中另取 $S$ 的补空间。
+沿后一补空间投影到 $S$，记投影为 $Q$。
+映射 $F\colon V\to K$ 先作用 $Q$，再沿 $W$ 投影到 $K$。
+令 $G\colon K\to V$ 为包含映射，于是 $FG=\Id_K$，$P=GF$ 为幂等算符。
+两个补空间都不要求正交。
+
+\cutdiagram
+\noindent
+图中从 $S$ 到 $V$ 的两条路径可以不同。
+两者之差落在 $W$，再接上任意 $C_q$ 后，两条路径的作用便相同。
+
+\begin{lemma}\label{lem:cut}
+固定上述 $F,G$，令 $A_p=FC_pG$。
+对所有 $p,q$ 有
+\insertionlaw
+每个词都满足 $F C_w G=A_w$，而每个非空词都满足 $\tr_K(A_w)=\tr_V(C_w)$。
+\end{lemma}
+
+\begin{proof}
+第一式来自像空间的定义，第二式来自 $(\Id-P)S\subseteq W$。
+两式合用给出第三式。
+在连续字母之间逐一插入 $P$，就得到提取等式。
+对空词，该式归结为 $FG=\Id_K$。
+将第三式左乘 $F$ 或右乘 $G$ 还得到
+\cutaction
+只要 $w$ 至少有一个字母，最左因子就给出 $QC_w=C_w$，最右因子给出 $C_w P Q=C_w Q$。
+由迹的循环性，包括长方矩阵的换序迹公式，
+\cuttrace
+这个论证也涵盖只有一个字母的情形。此时词内没有位置可以直接插入 $P$。
+\end{proof}
+
+以下把引理用于式~\eqref{eq:data} 中已合并两站的堆叠。
+约化只选一次，先于通道、词及边界方向的选择。
+整个过程只在虚拟键上改变空间，不在 $\HH^{\otimes 2}$ 上作任何投影。
+
+\newtopic{商空间上的两个正定形式}\label{sec:stationary}
+
+乘积边界 $L,R$ 都正定，经过堆叠张量的转移后却可能降秩。
+上一节的约化找到了一个空间，使转移所得的两个形式在其上都忠实。
+
+\begin{lemma}\label{lem:stat}
+在 $K$ 上有如下两个正定本征矩阵
+\stationarylaw
+特别地，$\bigcap_p\ker A_p=0$，而且 $A_p$ 的每个公共不变子空间都有公共不变补空间。
+\end{lemma}
+
+\begin{proof}
+若 $x\dt Jx=0$，由 $L$ 正定知每个 $p$ 都有 $(FC_p)\dt x=0$。
+所有 $FC_p$ 的像张成 $FS=K$，所以 $x=0$。
+若 $x\dt Hx=0$，同理由 $R$ 正定得到每个 $p$ 都有 $C_pGx=0$。
+于是 $Gx\in K\cap N=0$，仍有 $x=0$。
+
+利用式~\eqref{eq:cutbroken} 和式~\eqref{eq:twice} 可算得
+\stationaryproof
+如果向量 $x$ 被每个 $A_p$ 消去，就有 $D x\dt Hx=0$。
+因 $D>0$，公共核只能为零。
+
+为构造不变补空间，用 $H^{1/2}$ 作虚拟换基。
+令 $T_p=H^{1/2}A_p H^{-1/2}$，$\sigma=H^{1/2}JH^{1/2}>0$。
+此时
+\gaugelaw
+在新坐标中，令 $E$ 是到任一公共不变子空间的正交投影。
+不变性给出 $T_p E=E T_p E$。
+将它和它的伴随代入下式左端的展开式，可得
+\projectionlaw
+具体地，取 $U=\sum_p T_p\dt E T_p$，则 $UE=EU=DE$，故 $(\Id-E)U(\Id-E)=U-DE$。
+由式~\eqref{eq:gauge}，将式~\eqref{eq:defect} 的右端与 $\sigma$ 作迹配对得到零。
+左端是平方和，权重又正定，故对每个 $p$ 都有 $ET_p(\Id-E)=0$。
+于是正交补空间不变。
+把它换回原坐标，就得到所需的不变补空间。
+\end{proof}
+
+这是忠实平稳态控制不变投影的经典论证 \cite{wolf,tn}，计算中保留了共同本征值 $D$。
+能在这里使用该论证，关键在于先在 $K$ 上建立式~\eqref{eq:stat}。
+整个过程无需在原键 $V$ 上假设存在忠实平稳态。
+
+\newtopic{非空词的迹如何确定重数}\label{sec:trace}
+
+对含 $n$ 块的词，使用式~\eqref{eq:stack} 和原长度 $2n$ 的式~\eqref{eq:ring}，得到
+\blocktrace
+每个 $B_z$ 的字母都张满各自虚拟键上的矩阵代数。
+事实上，$Z_z$ 的字母既能张成任意矩阵，也能张成单位阵，所以长为二的乘积仍张成任意矩阵。
+每个标签因而给出不可约表示，且公共核为零。
+无需假设所有标签的矩阵元组同时张满各矩阵代数的直积。
+例如，若两个标签的张量相同，则相应的两个坐标总是相等。
+
+\begin{lemma}[正长度词的迹判据]\label{lem:trace}
+设自由含幺代数有两个有限维完全可约复表示。
+在每个表示中，生成元的公共核均为零。
+若两表示在每个非空词上的迹相等，则两表示同构。
+\end{lemma}
+
+\begin{proof}
+记自由代数为 $\mathcal{A}$，零常数项多项式构成的理想为 $\mathfrak{m}$，两表示对应的模之直和为 $E$。
+取 $E$ 的一组基，将全部基向量排成一个元组 $v\in E^{\dim E}$。
+这个有限直和半单，所以子模 $\mathfrak{m}v$ 有不变补空间。
+将 $v$ 沿这两个直和项分解为 $y+z$，其中 $y\in\mathfrak{m}v$。
+每个生成元 $a$ 都把 $v,y$ 送入 $\mathfrak{m}v$，因而 $az$ 同时属于两个直和项，必为零。
+逐坐标应用公共核条件，得到 $z=0$。
+
+这就给出一个 $r\in\mathfrak{m}$ 使得 $rv=v$。
+同一个 $r$ 在两个模上都起恒等作用。
+正长度词上的迹相等，经线性组合便推及 $r$，再推及单位元，因而推及整个 $\mathcal{A}$。
+
+为说明怎样确定重数，从出现的每个简单同构类取一个代表 $U_i$。
+把各 $U_i$ 的一组基排成 $\bigoplus_i U_i^{\dim U_i}$ 中的一个元组。
+该元组生成整个模。
+否则在除以它所生成的子模后再取一个简单商，就得到一个到某个 $U_i$ 的非零模映射，它将原元组送到零。
+由 Schur 引理，这个映射只能是对应于 $U_i$ 的各坐标投影的标量线性组合，与所选基的线性无关性矛盾。
+所以可以选取一个代数元素，在 $U_i$ 上作用为恒等，在其余出现的同构类上作用为零。
+它的迹就是该类重数乘以 $\dim U_i$，于是两边各类重数相等 \cite[定理 2.5、2.17]{etingof}。
+\end{proof}
+
+词代数按矩阵乘法顺序读词，与式~\eqref{eq:word} 的空间次序相反。
+反序只会置换全体非空词。
+结合式~\eqref{eq:cuttrace}、\eqref{eq:blocktrace} 及引理~\ref{lem:stat}，将判据用于 $(A_p)$ 和 $(\bigoplus_z B_{z,p})$，得到一个同时交织所有字母的同构
+\simultaneouslaw
+特别地，$\sum_{z\in\lab}\dim V_z=\dim S-\dim(S\cap N)$。
+可见，正长度词的迹所恢复的维数是商空间的维数。
+
+\newtopic{回到原虚拟键}\label{sec:return}
+
+记式~\eqref{eq:iso} 中第 $z$ 个直和项的投影与包含映射为 $\pi_z,\incl_z$。
+即使两个位置的矩阵相同，仍分别使用各自的坐标映射。
+令
+\pullbacklaw
+最后一个等式来自直和上的 $\sum_z\incl_z\pi_z=\Id$。
+与式~\eqref{eq:keep} 合用，就得到重构式~\eqref{eq:insert}。
+对每个正长度词，$f_z C_w g_z=\pi_z\Theta A_w\Theta^{-1}\incl_z=B_{z,w}$。
+所选映射还满足 $f_z g_z=\Id_{V_z}$。
+这个额外性质并不给出原键 $V$ 上的空词迹等式。
+最后，式~\eqref{eq:cutbroken} 给出
+\brokenproof
+至此，同一组映射已满足式~\eqref{eq:extract}–\eqref{eq:broken}。
+
+\subsection*{保留物理指标的边界传递}
+
+固定 $z$，简记 $B=B_z$，$f=f_z$，$g=g_z$。
+从这里开始，对映射只需使用单字母提取式和两条断裂式。
+令
+\boundarydata
+这两个矩阵都半正定且非零。
+例如若 $G_\ell=0$，由 $L>0$ 得每个 $p$ 都满足 $f C_p=0$。
+这与 $f C_p g=B_p$ 且 $B_p$ 张满非零矩阵代数矛盾。
+对 $G_r$ 用 $C_p g$ 和 $R>0$ 作同样论证。
+
+先保留 $j,k,u,v$ 四个自由指标。
+利用式~\eqref{eq:broken} 的融合等式以及脱开条件，得到
+\transportlaw
+只对内层的 $j=k$ 求和，便产生因子 $D$，而 $u,v$ 仍然自由。
+交换物理槽不改变 $G_\ell,G_r$。
+右端则对 $C\ad,B\ad$ 作同样计算，以 $g\dt$ 代替 $f$，并对调 $u,v$。
+所需断裂式正是将分裂等式中的两个字母反序后再取伴随。
+这样得到
+\transportfour
+若再对 $u=v$ 求和，就有 $\TT{B}(G_\ell)=D G_\ell$ 和 $\TS{B}(G_r)=D G_r$。
+证明的最后一步还要用到求和之前的式~\eqref{eq:transportfour}。
+
+\newtopic{Perron 射线和四条端点等式}\label{sec:metric}
+
+$B=\blk{Z_z}{2}$ 的转移映射为 $\TT{Z_z}^{2}$。
+原来的 $L_z,R_z$ 仍为迹一的左右本征矩阵，共同本征值为 $\mu=\rho_{Z_z}^{2}$。
+由谱映射定理，这就是分块后的谱半径。
+将 $\TT{B}(G_\ell)=D G_\ell$ 与 $R_z$ 作迹配对，得
+\begin{equation*}
+  D\tr(R_zG_\ell)=\tr\bigl(R_z\TT{B}(G_\ell)\bigr)
+                 =\mu\tr(R_zG_\ell)\mstop
+\end{equation*}
+配对严格为正，故 $\mu=D$。
+这个本征值由给定数据推出，无须另作归一化。
+
+\begin{lemma}\label{lem:ray}
+式~\eqref{eq:G} 的两个矩阵分别是 $L_z,R_z$ 的正倍数。
+\end{lemma}
+
+\begin{proof}
+令 $U=G_\ell L_z^{-1}$，则 $U L_z=L_z U\dt=G_\ell$。
+展开交换子 $[U,B_p]=UB_p-B_pU$，利用 $L_z,G_\ell$ 的本征矩阵等式可得
+\ratiolaw
+两个交叉项各贡献 $-D\,U L_z U\dt$，含 $\TT{B}(L_z)$ 的项贡献 $D\,U L_z U\dt$。
+右端与 $R_z$ 的迹配对为零。
+任意矩阵 $W$ 都满足 $\tr(R_z W L_z W\dt)=\|R_z^{1/2} W L_z^{1/2}\|_{\mathrm{HS}}^2$。
+右端是各矩阵元绝对值的平方和，仅当 $W=0$ 时为零，因此 $U$ 与每个 $B_p$ 交换。
+这些字母张满整个矩阵代数，故 $U$ 是标量矩阵。
+由迹一归一化可知 $G_\ell=(\tr G_\ell)L_z$，其中系数为正。
+对 $(B_p\dt)_p$ 交换两个边界再作同样论证，得到 $G_r=(\tr G_r)R_z$。
+\end{proof}
+
+\begin{proof}[定理~\ref{thm:main} 的证明收尾]
+将这两个倍数代入式~\eqref{eq:transportfour}，除以 $D$，便得到式~\eqref{eq:ordinaryends} 和式~\eqref{eq:swappedends}，系数正是式~\eqref{eq:constant}。
+映射从头到尾都是式~\eqref{eq:pullback} 中选定的那一组。
+事实上，最后的系数计算对双站点上任意一组相容映射都成立。
+系数可以依赖标签与所选映射。
+\end{proof}
+
+\begin{corollary}[Inamura 的通道推论在两站点下成立]\label{cor:channel}
+每个 $B_z$ 在给定 Perron 矩阵处都满足拓扑条件。
+\end{corollary}
+\begin{proof}
+在式~\eqref{eq:transport} 的两边代入式~\eqref{eq:ordinaryends} 的第一条，得
+\channellaw
+约去非零系数即可。
+其余三种收缩按第~\ref{sec:return} 节的交换与反射分别处理，每次只需约去该式自己的系数。
+单射性已在第~\ref{sec:trace} 节证明。
+这一推导来自文献 \cite[第 V.C.1 节]{inamura}。
+\end{proof}
+
+\newtopic{平移与逆平移的核算}\label{sec:shift}
+
+同一个例子既能说明原虚拟键上发生了什么，又能检验四个端点系数。
+取 $d>1$，令 $Y$ 表示右平移，$X$ 表示逆平移，次序与文献 \cite[第 VI.A 节]{inamura} 的 $T\dt T$ 相同。
+对方向反转的虚拟键使用对偶基，字母为
+\shiftletters
+两个输入都由矩阵单位组成。
+二者的转移映射均将 $U$ 送到 $(\tr U)\Id$，迹一 Perron 矩阵都是 $\Id/d$。
+对 $X$，式~\eqref{eq:kernels} 的两条左核分别为 $U\mapsto U_{jk}\Id$ 和 $U\mapsto(\tr U)\matunit{j}{k}$，两条右核为 $U\mapsto(\tr U)\matunit{k}{j}$ 和 $U\mapsto U_{kj}\Id$。
+以 $\Id/d$ 为边界连用两次就验证了脱开条件。
+对于 $Y=X\sw$，只需交换两行。
+
+\lead{消失的维数}
+由 $M^{kl}M^{ij}=\delta_{ij}M^{kl}$，任一正长度词的迹等于各站物理 Kronecker 符号之积。
+故可取唯一一个标量通道 $Z^{ij}=\delta_{ij}$。
+两站点堆叠的 $S=V$，$N=\ket{\Omega}^{\perp}$，所以商空间只有一维。
+取 $N$ 的正交补，沿用文献 \cite[式 (VI.15)]{inamura} 的映射 $f=\bra{\Omega}/\sqrt{d}$，$g=\ket{\Omega}/\sqrt{d}$，则
+\shiftaction
+特别地，$M^{ij}P=M^{ij}$，分块后亦然。
+对 $d>1$，经由该标量通道的任何一对映射都不可能使 $gf=\Id_V$。
+而且 $i\ne j$ 时 $M^{ij}g\ne g Z^{ij}$，但再接上一个相邻字母后，这个差就消失了。
+
+\lead{两种归一化}
+固定标量通道的边界为 $1$，取 $L=R=\lambda\Id_V$。
+由式~\eqref{eq:shiftaction} 中的前两个等式，在一站上有
+\shiftends
+在两站上，第一对物理指标只贡献一个 Kronecker 符号，所以系数不变。
+若输入边界迹为一，则 $\lambda=d^{-2}$。
+文献 \cite[式 (VI.14)]{inamura} 的输入边界为 $\Id/\sqrt{d}$，故 $\lambda=d^{-1}$。
+两种约定分别给出
+\shiftvalues
+第二行的后两项在文献 \cite[式 (VI.16)]{inamura} 及期刊版式 (174) 中次序相反。
+这可以不借助例子直接核对。
+将式~\eqref{eq:ordinaryends} 和式~\eqref{eq:swappedends} 的自由物理腿闭合后，同一端给出相同的转移收缩，通道一侧的收缩又非零。
+所以固定映射和边界后必有 $a^\ell=b^\ell$、$a^r=b^r$。
+本文始终采用定义图式，即期刊版的式 (137)–(138)。
+
+\newtopic{与已有结果的关系及适用范围}\label{sec:scope}
+
+\subsection*{提取与重构}
+
+标准形和非对称约化理论可以提取单个通道 \cite{perez,bultinck,molnar}。
+对单个正规目标，由一般约化得到的断裂关系所需的块长可能依赖于余项的幂零指数 \cite[命题 5]{ohyama}。
+较弱的拉链关系也见文献 \cite[附录 A]{lu}。
+文献 \cite{garre} 研究任意边界条件下的封闭性，这一前提比周期融合律提供了更多信息。
+
+TNLean 的多块压缩定理 \cite{tn} 已能处理带标签的通道列。
+将它用于尚未作进一步分块的堆叠，可得到一组映射，对每个正长度分别提取每个通道，整个表示中仍允许有幂零余项。
+该结果并未断言任意一组这样的映射都能重构相邻乘积、满足全部四条端点等式。
+其平稳相似定理要求源矩阵族处于规范形并有忠实不动点。
+第~\ref{sec:shift} 节说明了为什么不能在整个堆叠键上径直添加这些前提。
+
+本文用两站点脱开等式，在保持相邻乘积的特定商空间上构造正定形式。
+商空间上的同构给出原虚拟键上同时适用于各标签的一组映射。
+保留自由指标的边界传递进一步确定了两组系数。
+证明无须假设不带相邻字母的普通拉链等式，也无须预设范畴作用或五边形方程。
+
+\subsection*{指标的推论}
+
+由第~\ref{sec:trace} 节的张成论证，两个输入分块后仍单射。
+对各输入迭代脱开条件即得分块后的条件，转移映射取平方仍保留原 Perron 矩阵。
+按 Inamura 的指标约定，应用文献 \cite[第 V.C、IV.F 节]{inamura} 的融合结论和分块不变性，可得
+\indexlaw
+特别地，所有这些通道的指标相同。
+设有限个这样的 MPO 在文献 \cite[第 VII 节，推论 1]{inamura} 规定的量子元胞自动机（QCA）混合方式下实现某个酉融合范畴的融合律，每一对输入及其实际通道都满足本文的张量前提。
+则该范畴必为弱整范畴。
+此处沿用所引推论的实现条件。
+文献 \cite{jones} 的范畴对偶算符、\cite{wen} 的 QCA 细化构造和 \cite{seif} 的局域量子信道各有不同的出发前提。
+
+\subsection*{形式核验}
+
+Lean 声明 \code{fusion\_splitting\_compatibility} 保留原题的存在量词。
+证明取长度见证 $2$，调用 \code{MPO.compatible\_two}。
+形式化改写了 TNLean 的词表示与平稳态论证 \cite{auto,tn}、QICLean 的矩阵和转移引理 \cite{qic}，以及 TauCeti 的半单迹判别 \cite{tau}。
+主结论通过了未启用沙箱的六项本地内核核验。
+迹一规范下的系数公式与通道拓扑推论另经 Lean 编译检查。
+图式翻译、文中的算例和指标推论均在主结论的内核重放范围之外。
+
+\input{reference}
+\end{document}

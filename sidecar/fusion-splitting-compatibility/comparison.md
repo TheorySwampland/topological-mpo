@@ -26,6 +26,16 @@
 
 另查 [INSPIRE 原文记录及其施引文献](https://inspirehep.net/literature/3118996)。以 `refersto:recid:3118996` 在其 [literature API](https://inspirehep.net/api/literature?q=refersto%3Arecid%3A3118996) 得到 13 条记录。逐题名筛查，另查 [Sato–Hidaka–Kobayashi](https://arxiv.org/abs/2606.11527v1) 的序贯电路不变量与 [2612.02573](https://arxiv.org/abs/2612.02573) 的混态及无能隙框架。使用 `2602.12053`、`topological injective MPO`、`broken zipper`、`two-sided zipper`、`fusion and splitting`、`homogeneity of the index`、`weak integrality` 与 QCA、tensor product、MPO 等组合查找前后续工作。施引索引和关键词都会漏检。
 
+另查 Kawahigashi 的 [2511.10080](https://arxiv.org/abs/2511.10080) 与 [2611.02582](https://arxiv.org/abs/2611.02582)。这两篇的拉链条件涉及二维拓扑序、双幺正联络及子因子，与这里给定一维周期乘法后求四端点的蕴含关系不同。
+
+## 两组端点系数的核对
+
+把 [v3 第 35 页](https://arxiv.org/pdf/2602.12053v3#page=35) 的定义式 (V.5) 和 (V.6) 各自闭合外部物理腿。同一端的两式都在对全部物理输入、输出求和，所用映射和边界相同。通道侧给出非零转移本征矩阵的同一倍数。故对固定映射和边界，必有 $a^\ell=b^\ell$、$a^r=b^r$。这一步也可直接从锁定定义的 `fromLeft`、`fromRight` 与 `Function.swap` 读出。
+
+[v3 第 43 页](https://arxiv.org/pdf/2602.12053v3#page=43) 的平移例取 $T^\dagger T$。文献式 (VI.14)–(VI.15) 令两个输入边界各为 $I/\sqrt d$，乘积即 $I/d$。用给定的 $f=\langle\Omega|/\sqrt d$、$g=|\Omega\rangle/\sqrt d$，一站堆叠为 $M^{ij}=|ij\rangle\langle\Omega|$。于是 $fM^{ij}=\delta_{ij}f$ 而 $M^{ij}g=\sqrt d|ij\rangle$。文献规范给出 $(d^{-1},d,d^{-1},d)$，本文迹一规范给出 $(d^{-2},1,d^{-2},1)$，次序均为 $(a^\ell,a^r,b^\ell,b^r)$。原文 (VI.16) 的后两项与此相反。[期刊版第 33 页定义式 (137)–(138)](https://scipost.org/SciPostPhys.21.4.088/pdf#page=33) 与[第 40 页式 (174)](https://scipost.org/SciPostPhys.21.4.088/pdf#page=40) 也有同一差异。本文采用定义图式，不依赖算例中的系数表。
+
+双语论文第 10 节给出通维计算。[独立算例脚本](script/shift.py) 从输入矩阵单位构造堆叠，在 $d=2,3$、块长 $1,2$ 时以整数和分数枚举自由指标、相邻乘积和两种归一化。有限核算只复查例子，不承担一般证明。
+
 ## 最接近的形式化
 
 对照 [TNLean 固定版本](https://github.com/LionSR/TNLean/tree/4be0153a42371d519310898e7af23385dd84d729)，另见 [Lu–Tjoa–Cirac](https://arxiv.org/abs/2607.07857v1) 的项目背景。下表区分可以使用的已有数学、实际移植的源码与本文论证。

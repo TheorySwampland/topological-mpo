@@ -1,0 +1,332 @@
+% The two texts use the same displays, in the same spatial convention.
+\newcommand{\mstop}{\ifchinese\text{。}\else.\fi}
+\newcommand{\mcomma}{\ifchinese\text{，}\else,\fi}
+\newcommand{\periodiclaw}{%
+  \begin{equation}
+    D_n[X]\,D_n[Y]=\sum_{z\in\lab}D_n[Z_z]
+    \qquad(n\geq 1)\mstop
+    \tag{V.1}\label{eq:ring}
+  \end{equation}
+}
+\newcommand{\wordorder}{%
+  \begin{equation}
+    A_w=A^{i_nj_n}\cdots A^{i_1j_1},
+    \qquad
+    D_n[A]_{\symbf{i},\symbf{j}}=\tr(A_w)\mstop
+    \label{eq:word}
+  \end{equation}
+}
+\newcommand{\stacklaw}{%
+  \begin{equation}
+    M^{ij}=\sum_{a=1}^{d}X^{ia}\otimes Y^{aj},
+    \qquad
+    M_{\symbf{i},\symbf{j}}
+      =\sum_{\symbf{a}}X_{\symbf{i},\symbf{a}}
+        \otimes Y_{\symbf{a},\symbf{j}}\mstop
+    \label{eq:stack}
+  \end{equation}
+}
+\newcommand{\fourkernels}{%
+  \begin{equation}
+    \begin{aligned}
+      \LL{A}_{jk}(T)&=\sum_{i} A^{ij}T(A^{ik})\dt,
+      &\RR{A}_{jk}(T)&=\sum_{i}(A^{ik})\dt T A^{ij},\\
+      \LL{A\sw}_{jk}(T)&=\sum_{i} A^{ji}T(A^{ki})\dt,
+      &\RR{A\sw}_{jk}(T)&=\sum_{i}(A^{ki})\dt T A^{ji}\mstop
+    \end{aligned}
+    \label{eq:kernels}
+  \end{equation}
+}
+\newcommand{\transferlaw}{%
+  \begin{equation}
+    \TT{A}(T)=\sum_{p}A_p T A_p\dt,
+    \qquad
+    \TS{A}(T)=\sum_{p}A_p\dt T A_p\mstop
+    \label{eq:transfer}
+  \end{equation}
+}
+\newcommand{\perronlaw}{%
+  \begin{equation}
+    \TT{A}(L_A)=\rho_A L_A,\qquad
+    \TS{A}(R_A)=\rho_A R_A,\qquad
+    \tr L_A=\tr R_A=1\mstop
+    \label{eq:perron}
+  \end{equation}
+}
+\newcommand{\detachlaw}{%
+  \begin{equation}
+    \mathcal{K}_{uv}\bigl(\mathcal{K}_{jk}(T)\bigr)
+         =\delta_{jk}\mathcal{K}_{uv}(T)
+     \qquad\text{\ifchinese 对任意\else for all\fi }j,k,u,v\mstop
+    \tag{IV.10–11}\label{eq:detach}
+  \end{equation}
+}
+\newcommand{\blockdata}{%
+  \begin{equation}
+    \begin{aligned}
+      C&=\blk{M}{2}, & B_z&=\blk{Z_z}{2},& D&=d^2,\\
+      L&=L_X\otimes L_Y, & R&=R_X\otimes R_Y,&
+      V&=V_X\otimes V_Y\mstop
+    \end{aligned}
+    \label{eq:data}
+  \end{equation}
+}
+\newcommand{\maptype}{%
+  \begin{equation*}
+    f_z\colon V\longrightarrow V_z,\qquad
+    g_z\colon V_z\longrightarrow V
+    \qquad(z\in\lab)
+  \end{equation*}
+}
+\newcommand{\firstrelations}{%
+  \begin{align}
+    f_z C_w g_z&=B_{z,w} && (z\in\lab,\ |w|\geq 1),\tag{V.2}\label{eq:extract}\\
+    C_q C_p&=C_q\Bigl(\sum_{z\in\lab} g_z f_z\Bigr)C_p
+                        &&(\forall p,q),\tag{V.3}\label{eq:insert}\\
+    f_z C_q C_p&=B_{z,q} f_z C_p,\quad
+    C_q C_p g_z=C_q g_z B_{z,p} &&(\forall z,p,q)\mstop
+    \tag{V.4}\label{eq:broken}
+  \end{align}
+}
+\newcommand{\boundaryrelations}{%
+  \begin{align}
+    \begin{aligned}
+      f_z\LL{C}_{jk}(L) f_z\dt &= a_z^{\ell}\LL{B_z}_{jk}(L_z),\\
+      g_z\dt\RR{C}_{jk}(R)g_z &= a_z^{r}\RR{B_z}_{jk}(R_z),
+    \end{aligned}
+    \tag{V.5}\label{eq:ordinaryends}\\[3pt]
+    \begin{aligned}
+      f_z\LL{C\sw}_{jk}(L) f_z\dt &= b_z^{\ell}\LL{B_z\sw}_{jk}(L_z),\\
+      g_z\dt\RR{C\sw}_{jk}(R)g_z &= b_z^{r}\RR{B_z\sw}_{jk}(R_z)\mstop
+    \end{aligned}
+    \tag{V.6}\label{eq:swappedends}
+  \end{align}
+}
+\newcommand{\coefficientlaw}{%
+  \begin{equation}
+    \begin{aligned}
+      a_z^{\ell}=b_z^{\ell}&=\frac{\tr\bigl(f_z\TT{C}(L)f_z\dt\bigr)}{D}>0,\\
+      a_z^{r}=b_z^{r}&=\frac{\tr\bigl(g_z\dt\TS{C}(R)g_z\bigr)}{D}>0\mstop
+    \end{aligned}
+    \label{eq:constant}
+  \end{equation}
+}
+\newcommand{\blocktrace}{%
+  \begin{equation}
+    \tr(C_w)=\sum_{z\in\lab}\tr(B_{z,w})
+    \qquad(|w|\geq 1)\mstop
+    \label{eq:blocktrace}
+  \end{equation}
+}
+\newcommand{\passlaw}{%
+  \begin{equation}
+    \begin{aligned}
+      \LL{M}_{jk}(T\otimes U)
+        &=\sum_{a,b}\LL{X}_{ab}(T)\otimes Y^{aj}U(Y^{bk})\dt,\\
+      \LL{M}_{uv}\LL{M}_{jk}(L_X\otimes U)
+        &=\LL{M}_{uv}\bigl(L_X\otimes\LL{Y}_{jk}(U)\bigr)\mstop
+    \end{aligned}
+    \label{eq:pass}
+  \end{equation}
+}
+\newcommand{\threesites}{%
+  \begin{equation}
+    \begin{aligned}
+      K_3K_2K_1(L)
+        &=K_3\bigl(L_X\otimes H_2H_1(L_Y)\bigr)\\
+        &=\delta_{j_1k_1}K_3\bigl(L_X\otimes H_2(L_Y)\bigr)
+         =\delta_{j_1k_1}K_3K_2(L)\mstop
+    \end{aligned}
+    \label{eq:three}
+  \end{equation}
+}
+\newcommand{\foursites}{%
+  \begin{equation}
+    K_4K_3K_2K_1(L)=\delta_{j_1k_1}\delta_{j_2k_2}K_4K_3(L)\mstop
+    \label{eq:four}
+  \end{equation}
+}
+\newcommand{\scalartransfer}{%
+  \begin{equation}
+    \TT{C}^{2}(L)=D\,\TT{C}(L),\qquad
+    (\TS{C})^{2}(R)=D\,\TS{C}(R)\mstop
+    \label{eq:twice}
+  \end{equation}
+}
+\newcommand{\cutspace}{%
+  \begin{equation}
+    S=\sum_{p}\im C_p,\qquad N=\bigcap_{p}\ker C_p,\qquad
+    W=S\cap N,\qquad K\simeq S/W\mstop
+    \label{eq:spaces}
+  \end{equation}
+}
+\newcommand{\insertionlaw}{%
+  \begin{equation}
+    Q C_p=C_p,\qquad C_q P Q=C_q Q,\qquad
+    C_q P C_p=C_q C_p\mstop
+    \label{eq:keep}
+  \end{equation}
+}
+\newcommand{\cutaction}{%
+  \begin{equation}
+    F C_q C_p=A_q F C_p,\qquad C_q C_p G=C_q G A_p\mstop
+    \label{eq:cutbroken}
+  \end{equation}
+}
+\newcommand{\cuttrace}{%
+  \begin{equation}
+    \begin{aligned}
+      \tr_{K}(A_w)
+        &=\tr_{V}(C_wP)
+         =\tr_{V}(C_wPQ)\\
+        &=\tr_{V}(C_wQ)
+         =\tr_{V}(C_w),\qquad |w|\geq 1\mstop
+    \end{aligned}
+    \label{eq:cuttrace}
+  \end{equation}
+}
+\newcommand{\shiftletters}{%
+  \begin{equation}
+    X^{ia}=\matunit{i}{a},\qquad Y^{aj}=\matunit{j}{a},\qquad
+    M^{ij}=\matunit{ij}{\Omega},\qquad
+    \ket{\Omega}=\sum_{a=1}^{d}\ket{aa}\mstop
+    \label{eq:shift}
+  \end{equation}
+}
+\newcommand{\stationarylaw}{%
+  \begin{equation}
+    \begin{aligned}
+      J&=F\TT{C}(L)F\dt>0,& \TT{A}(J)&=D J,\\
+      H&=G\dt\TS{C}(R)G>0,& \TS{A}(H)&=D H\mstop
+    \end{aligned}
+    \label{eq:stat}
+  \end{equation}
+}
+\newcommand{\stationaryproof}{%
+  \begin{equation*}
+    \begin{aligned}
+      \TT{A}(J)
+        &=\sum_{q,p}(A_q F C_p)L(A_q F C_p)\dt\\
+        &=F\TT{C}^{2}(L) F\dt=D J,\\
+      \TS{A}(H)
+        &=\sum_{p,q}(C_q G A_p)\dt R(C_q G A_p)\\
+        &=G\dt(\TS{C})^{2}(R)G=D H\mstop
+    \end{aligned}
+  \end{equation*}
+}
+\newcommand{\gaugelaw}{%
+  \begin{equation}
+    \sum_{p}T_p\dt T_p=D\Id,\qquad
+    \sum_{p}T_p\sigma T_p\dt=D\sigma\mstop
+    \label{eq:gauge}
+  \end{equation}
+}
+\newcommand{\projectionlaw}{%
+  \begin{equation}
+    \sum_{p}\bigl(E T_p(\Id-E)\bigr)\dt\bigl(E T_p(\Id-E)\bigr)
+       =\sum_{p} T_p\dt E T_p-D E\mstop
+    \label{eq:defect}
+  \end{equation}
+}
+\newcommand{\simultaneouslaw}{%
+  \begin{equation}
+    \Theta\colon K\xrightarrow{\ \sim\ }\bigoplus_{z\in\lab} V_z,\qquad
+    \Theta A_p\Theta^{-1}=\bigoplus_{z\in\lab} B_{z,p}
+    \quad(\forall p)\mstop
+    \label{eq:iso}
+  \end{equation}
+}
+\newcommand{\pullbacklaw}{%
+  \begin{equation}
+    f_z=\pi_z\Theta F,\qquad
+    g_z=G\Theta^{-1}\incl_z,\qquad
+    \sum_{z\in\lab}g_z f_z=GF=P\mstop
+    \label{eq:pullback}
+  \end{equation}
+}
+\newcommand{\brokenproof}{%
+  \begin{equation*}
+    \begin{aligned}
+      f_z C_q C_p&=\pi_z\Theta A_q F C_p=B_{z,q} f_z C_p,\\
+      C_q C_p g_z&=C_q G A_p\Theta^{-1}\incl_z=C_q g_z B_{z,p}\mstop
+    \end{aligned}
+  \end{equation*}
+}
+\newcommand{\boundarydata}{%
+  \begin{equation}
+    G_{\ell}=f\TT{C}(L)f\dt,\qquad
+    G_r=g\dt\TS{C}(R)g\mstop
+    \label{eq:G}
+  \end{equation}
+}
+\newcommand{\transportlaw}{%
+  \begin{equation}
+    \begin{aligned}
+      \LL{B}_{uv}\bigl(f\LL{C}_{jk}(L)f\dt\bigr)
+        &=\sum_{i,t}(B^{iu}f C^{tj})L(B^{iv}f C^{tk})\dt\\
+        &=\sum_{i,t}(f C^{iu} C^{tj})L(f C^{iv} C^{tk})\dt\\
+        &=f\LL{C}_{uv}\bigl(\LL{C}_{jk}(L)\bigr)f\dt\\
+        &=\delta_{jk}\,f\LL{C}_{uv}(L)f\dt\mstop
+    \end{aligned}
+    \label{eq:transport}
+  \end{equation}
+}
+\newcommand{\transportfour}{%
+  \begin{equation}
+    \begin{aligned}
+      \LL{B}_{uv}(G_{\ell})&=D f\LL{C}_{uv}(L)f\dt,&
+      \RR{B}_{uv}(G_r)&=D g\dt\RR{C}_{uv}(R)g,\\
+      \LL{B\sw}_{uv}(G_{\ell})&=D f\LL{C\sw}_{uv}(L)f\dt,&
+      \RR{B\sw}_{uv}(G_r)&=D g\dt\RR{C\sw}_{uv}(R)g\mstop
+    \end{aligned}
+    \label{eq:transportfour}
+  \end{equation}
+}
+\newcommand{\ratiolaw}{%
+  \begin{equation}
+    \sum_p [U,B_p]L_z[U,B_p]\dt
+        =\TT{B}(U L_z U\dt)-D\,U L_z U\dt\mstop
+    \label{eq:variance}
+  \end{equation}
+}
+\newcommand{\channellaw}{%
+  \begin{equation*}
+    a_z^{\ell}\LL{B}_{uv}\bigl(\LL{B}_{jk}(L_z)\bigr)
+        =\delta_{jk}\,a_z^{\ell}\LL{B}_{uv}(L_z)\mstop
+  \end{equation*}
+}
+\newcommand{\shiftaction}{%
+  \begin{equation}
+    f M^{ij}=\delta_{ij} f,\qquad
+    M^{ij}g=\sqrt{d}\ket{ij},\qquad
+    P=gf=\frac{\matunit{\Omega}{\Omega}}{d}\mstop
+    \label{eq:shiftaction}
+  \end{equation}
+}
+\newcommand{\shiftends}{%
+  \begin{equation}
+    \begin{aligned}
+      f\LL{M}_{jk}(L)f\dt=f\LL{M\sw}_{jk}(L)f\dt&=\lambda\,\delta_{jk},\\
+      g\dt\RR{M}_{jk}(R)g=g\dt\RR{M\sw}_{jk}(R)g&=d^2\lambda\,\delta_{jk}\mstop
+    \end{aligned}
+    \label{eq:shiftends}
+  \end{equation}
+}
+\newcommand{\shiftvalues}{%
+  \begin{equation}
+    (a^{\ell},a^r,b^{\ell},b^r)
+      =\begin{cases}
+        (d^{-2},1,d^{-2},1) & \lambda=d^{-2},\\
+        (d^{-1},d,d^{-1},d) & \lambda=d^{-1}\mstop
+      \end{cases}
+    \label{eq:shiftvalues}
+  \end{equation}
+}
+\newcommand{\indexlaw}{%
+  \begin{equation*}
+    \operatorname{ind}(B_z)
+    =\operatorname{ind}(\blk{X}{2})\operatorname{ind}(\blk{Y}{2})
+    =\operatorname{ind}(X)\operatorname{ind}(Y)
+    \qquad(z\in\lab)\mstop
+  \end{equation*}
+}
