@@ -1,6 +1,6 @@
 # 文献与代码比对
 
-核对日为 2026-12-12 UTC。本文供本地审阅。对照基准是 Inamura [arXiv:2602.12053v3](https://arxiv.org/pdf/2602.12053v3) 的图式与[锁定的矩阵命题](../../research/topological-mpo-fusion-splitting-compatibility-lean/input/atlas/lean/ResearchAtlas/Atlas0111TopologicalMpoFusionSplittingCompatibility/Challenge.lean)。下文只报告在所列检索范围内找到的结果，不能证明绝对优先权。
+核对日为 2026-12-12 UTC。本文供本地审阅。对照基准是 Inamura [arXiv:2602.12053v3](https://arxiv.org/pdf/2602.12053v3) 的图式与[锁定的矩阵命题](https://github.com/ACACIA0047/topological-mpo--lean/blob/main/research/topological-mpo-fusion-splitting-compatibility-lean/input/atlas/lean/ResearchAtlas/Atlas0111TopologicalMpoFusionSplittingCompatibility/Challenge.lean)。下文只报告在所列检索范围内找到的结果，不能证明绝对优先权。
 
 ## 判别标准
 
@@ -56,10 +56,10 @@
 
 ## 实际移植与许可
 
-本次从固定提交按[词表示](../../research/topological-mpo-fusion-splitting-compatibility-lean/output/provenance/Word)、[矩阵论证](../../research/topological-mpo-fusion-splitting-compatibility-lean/output/provenance/Tensor)、[迹判同](../../research/topological-mpo-fusion-splitting-compatibility-lean/output/provenance/TauCeti)独立取回源文件。23 条源文件记录中 `StationarySplitting.lean` 重复列出，去重后 22 个整文件的 SHA-256、所列行号范围及 3 份上游许可证均核对通过。整文件摘要标识来源，不能解读为整份文件全部复制。
+本次从固定提交按[词表示](https://github.com/ACACIA0047/topological-mpo--lean/blob/main/research/topological-mpo-fusion-splitting-compatibility-lean/output/provenance/Word)、[矩阵论证](https://github.com/ACACIA0047/topological-mpo--lean/blob/main/research/topological-mpo-fusion-splitting-compatibility-lean/output/provenance/Tensor)、[迹判同](https://github.com/ACACIA0047/topological-mpo--lean/blob/main/research/topological-mpo-fusion-splitting-compatibility-lean/output/provenance/TauCeti)独立取回源文件。23 条源文件记录中 `StationarySplitting.lean` 重复列出，去重后 22 个整文件的 SHA-256、所列行号范围及 3 份上游许可证均核对通过。整文件摘要标识来源，不能解读为整份文件全部复制。
 
 * [TNLean 4be0153a](https://github.com/LionSR/TNLean/tree/4be0153a42371d519310898e7af23385dd84d729) 六个文件，涉及堆叠词、中心、平稳投影、词模与坐标变换。
 * [QICLean 3dd75e73](https://github.com/LionSR/QICLean/tree/3dd75e7331b4fd7d5473d3ab213692556afd15a6) 十个文件，涉及分块、Kraus 映射、迹配对、幂等分解、投影、平方根、换基及词代数。部分源文件仍署 TNLean，保留原有声明。检索日分支头为 [905b6d54](https://github.com/LionSR/QICLean/tree/905b6d54f2563f144e7ee7ebc703ff0a5fa7d785)。
 * [TauCeti d91980bd](https://github.com/TauCetiProject/TauCeti/tree/d91980bdc255e6e50506be147ad9bcb88eb9fcc0) 六个文件，涉及同型投影、分块迹、半单模比较与计重。检索日分支头为 [e0c9948c](https://github.com/TauCetiProject/TauCeti/tree/e0c9948c9a026d0ec4127fb1b9869c43aac2c83c)。
-* 三个项目相关代码均为 [Apache-2.0](https://www.apache.org/licenses/LICENSE-2.0.html)。核验的对象是适配后的项目源码。实际 Lake 直接依赖只有 Mathlib，详见[九个包的锁定与许可](../../research/topological-mpo-fusion-splitting-compatibility-lean/output/provenance/Lake.tsv)。没有把上述目录中未用到的声明、论文源码或示例纳入验收范围。
-* 分发准备保留许可文本、适用署名及修改说明。第三方许可没有为题面、手稿和其余本地新增内容选择许可证。参见 [GitHub 的仓库许可说明](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/licensing-a-repository)和[项目许可记录](../../research/topological-mpo-fusion-splitting-compatibility-lean/output/license/README.md)。任何实际对外分发前仍需单独确认这些内容的授权。
+* 三个项目相关代码均为 [Apache-2.0](https://www.apache.org/licenses/LICENSE-2.0.html)。核验的对象是适配后的项目源码。实际 Lake 直接依赖只有 Mathlib，详见[九个包的锁定与许可](https://github.com/ACACIA0047/topological-mpo--lean/blob/main/research/topological-mpo-fusion-splitting-compatibility-lean/output/provenance/Lake.tsv)。没有把上述目录中未用到的声明、论文源码或示例纳入验收范围。
+* 分发准备保留许可文本、适用署名及修改说明。第三方许可没有为题面、手稿和其余本地新增内容选择许可证。参见 [GitHub 的仓库许可说明](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/licensing-a-repository)和[项目许可记录](https://github.com/ACACIA0047/topological-mpo--lean/blob/main/research/topological-mpo-fusion-splitting-compatibility-lean/output/license/README.md)。任何实际对外分发前仍需单独确认这些内容的授权。
