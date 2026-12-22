@@ -2,7 +2,7 @@
 
 | 输入 | 来源 | 权威性 |
 | --- | --- | --- |
-| [Physics Atlas #111](111-topological-mpo-fusion-splitting-compatibility.md) | [theoretical-physics-research-atlas](https://github.com/yuriever/theoretical-physics-research-atlas/blob/c239c9dc470205da00724fa3d3b5600855714993/research/problems/111-topological-mpo-fusion-splitting-compatibility.md)，提交 `c239c9d` | 本次研究目标的依据 |
+| [Physics Atlas #111](111-topological-mpo-fusion-splitting-compatibility.md) | [theoretical-physics--problem-atlas--chimingchang](https://github.com/CAMELLYA8000/theoretical-physics--problem-atlas--chimingchang/blob/c239c9dc470205da00724fa3d3b5600855714993/research/problems/111-topological-mpo-fusion-splitting-compatibility.md)，提交 `c239c9d` | 本次研究目标的依据 |
 | [*Remarks on non-invertible symmetries on a tensor product Hilbert space in 1+1 dimensions*](arxiv-2602.12053v3/README.md) | [arXiv:2602.12053v3](https://arxiv.org/abs/2602.12053v3) | 参考；题面所答问题（Section VII 的 Question 1）与张量类的来源 |
 | [*On the structure of categorical duality operators*](arxiv-2603.09949v2/README.md) | [arXiv:2603.09949v2](https://arxiv.org/abs/2603.09949v2) | 参考；范畴对偶算符 |
 | [*Non-Invertible Symmetries on Tensor-Product Hilbert Spaces and Quantum Cellular Automata*](arxiv-2605.15194v1/README.md) | [arXiv:2605.15194v1](https://arxiv.org/abs/2605.15194v1) | 参考；弱整融合范畴的 QCA 实现 |
