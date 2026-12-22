@@ -4,7 +4,7 @@ This route did not yield a counterexample. It gives an exact family in which the
 
 ## Construction
 
-Use the qubit Kramers–Wannier tensor from Section VI.C of the [pinned source](../input/arxiv-2602.12053v3/source/Tens_Prod.tex), in the following component convention:
+Use the qubit Kramers–Wannier tensor from Section VI.C of the [pinned source](../input/arxiv-2602.12053v3/README.md), in the following component convention:
 
 \[
 K^{ij}_{ab}=\frac{1}{\sqrt2}\delta_{b,j}(-1)^{i(j-a)},
